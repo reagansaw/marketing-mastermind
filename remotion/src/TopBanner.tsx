@@ -2,7 +2,8 @@ import React from 'react';
 import { AbsoluteFill, Img, staticFile, delayRender, continueRender } from 'remotion';
 
 // 上 banner（2000×667）：原图把中间字盖掉，换成每集的题目 + 痛点。版式照原图：金色胶囊 / 金色大字 / 深红胶囊
-export type TopBannerProps = { pill: string; main: string; sub: string; v2?: boolean };
+// sub 留空 → 两行版 TwoLine（12-11 学员见证：左上「学员见证」胶囊 + 放大的大字），见文件底部
+export type TopBannerProps = { pill: string; main: string; sub?: string; v2?: boolean };
 const BG = '#CD3751';
 const GOLD = 'linear-gradient(180deg, #FFF6DA 0%, #FFE08A 40%, #F2B640 62%, #C9821E 100%)';
 
@@ -12,6 +13,7 @@ export const TopBanner: React.FC<TopBannerProps> = ({ pill, main, sub, v2 }) => 
     new FontFace('LTH', `url(${staticFile('ivyga/fonts/LantingheiSC-Heavy.ttf')})`).load()
       .then((ff) => { (document as any).fonts.add(ff); continueRender(h); }).catch(() => continueRender(h));
   }, [h]);
+  if (!sub) return <TwoLine pill={pill} main={main} />;
   const mainSize = Math.min(150, 1280 / main.length);
   return (
     <AbsoluteFill style={{ background: BG }}>
@@ -94,3 +96,28 @@ export const TopBannerOrig: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+// 12-11 学员见证 Lara：两行版。胶囊靠左、大字放大、整块填满罗盘和地球之间（1:1 上 banner 裁 y 60–500）
+const TwoLine: React.FC<{ pill: string; main: string }> = ({ pill, main }) => {
+  const [h] = React.useState(() => delayRender('top-banner-font-2'));
+  React.useEffect(() => {
+    new FontFace('LTH', `url(${staticFile('ivyga/fonts/LantingheiSC-Heavy.ttf')})`).load()
+      .then((ff) => { (document as any).fonts.add(ff); continueRender(h); }).catch(() => continueRender(h));
+  }, [h]);
+  const L = 300, R = 1700, size = Math.min(170, (R - L - 40) / main.length);
+  return (
+    <AbsoluteFill style={{ background: BG }}>
+      <Img src={staticFile('suyenc/banner_top_v3_clean.png')} style={{ width: 2000, height: 667 }} />
+      <div style={{ position: 'absolute', left: L, width: R - L, top: 150, fontFamily: 'LTH', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+        <div style={{ marginLeft: 20, padding: '8px 56px 12px', borderRadius: 60, background: 'linear-gradient(180deg, #FFF3D0 0%, #F6D489 55%, #E2AE55 100%)',
+          boxShadow: '0 6px 14px rgba(90,10,20,0.35), inset 0 2px 0 rgba(255,255,255,0.8)', transform: 'skewX(-8deg)' }}>
+          <div style={{ fontSize: 76, color: '#8E1424', letterSpacing: '0.06em', lineHeight: 1.1, textShadow: '0 2px 0 rgba(255,255,255,0.35)' }}>{pill}</div>
+        </div>
+        <div style={{ marginTop: 30, alignSelf: 'center', position: 'relative', transform: 'skewX(-8deg)', fontSize: size, lineHeight: 1.15, whiteSpace: 'nowrap', letterSpacing: '0.01em' }}>
+          <div style={{ position: 'absolute', inset: 0, color: '#7A0F1C', WebkitTextStroke: '16px #7A0F1C', textShadow: '0 7px 0 #5A0812, 0 12px 20px rgba(40,0,6,0.6)' }}>{main}</div>
+          <div style={{ position: 'relative', backgroundImage: GOLD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 1px rgba(255,240,200,0.6))' }}>{main}</div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
