@@ -9,6 +9,7 @@
 | 横版 16:9 广告（C0001–C0048） | `project/suyen2027conference/HANDOFF.md`（301 行，全部是 Reagan 批注过的，是唯一的规则来源） |
 | 竖版内容片 / reels（C0049–C0060，玫红模板） | `project/suyen2027conference/skills/suyen-content-rose/SKILL.md` |
 | 1:1 上下 banner 版 | `project/suyen2027conference/docs/1比1-上下banner.md` |
+| 学员见证 testimonial（1:1 两行上 banner，60 秒内） | skill `suyen-testimonial`（`.claude/skills/suyen-testimonial/`） |
 | 落地页 / lead magnet / webinar 报名页 | `project/suyen2027conference/skills/suyen-landing/SKILL.md` |
 | WhatsApp 预热 / 提醒讯息 | `project/suyen2027conference/skills/suyen-whatsapp/SKILL.md` |
 | 奇门解盘 1对1 上下格访谈片（4 个版本） | skill `qimen-jiepan-1on1`（`.claude/skills/qimen-jiepan-1on1/`） |
