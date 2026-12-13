@@ -4,7 +4,7 @@
 //       镜头只做缓推 + 轻冲（不弹、不晃）；音效换颂钵、锣、鼓、毛笔、水滴、拔剑
 // 素材同 v2：public/suyenh/<id>.mp4 + pf/<id>.webm + src/suyenh-hooks.json；字体 public/ivyga/fonts/LantingheiSC-Heavy.ttf（从 macOS Lantinghei.ttc 导出）
 import React from 'react';
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, Easing, delayRender, continueRender } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Video, Sequence, interpolate, staticFile, useCurrentFrame, Easing, delayRender, continueRender } from 'remotion';
 import META from './suyenh-hooks.json';
 import { depth } from './JyText';
 import FC_P1 from './suyenh-face-p1.json';
@@ -105,7 +105,8 @@ const Plate: React.FC<{ id: HookId; cam: Cam; grade: Grade; person?: boolean }> 
   return (
     <AbsoluteFill style={{ transform: `scale(${person ? shrinkK(t, cam, React.useContext(IntroV2)) : 1})`, transformOrigin: '50% 100%' }}>
       <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: cam.origin, filter: flt }}>
-        {person ? <OffthreadVideo src={staticFile(`suyenh/pf/${id}.webm`)} transparent muted /> : <OffthreadVideo src={staticFile(`suyenh/${id}.mp4`)} />}
+        {/* Marketing V2（epmv*）：本机 Remotion 4.0.484 的 OffthreadVideo 读透明 webm/mov 会变不透明 → 改用 Chrome 自己解码的 <Video> */}
+        {person ? (id.startsWith('epmv') ? <Video src={staticFile(`suyenh/pf/${id}.webm`)} muted /> : <OffthreadVideo src={staticFile(`suyenh/pf/${id}.webm`)} transparent muted />) : <OffthreadVideo src={staticFile(`suyenh/${id}.mp4`)} />}
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -311,7 +312,7 @@ const jyIn = (a: JyIn, fr: number, size: number, wipe: number) => {
     default: return { s: 1.06 - 0.06 * wipe, op: 1, dx: 0, blur: (1 - wipe) * 10, p: wipe, mask: true };
   }
 };
-const Hero: React.FC<{ text: string; at: number; until: number; x: number; y: number; size: number; tone?: Tone; ls?: number; rule?: boolean; vertical?: boolean; dur?: number; glow?: number; rotY?: number; rotX?: number; anim?: JyIn }> = ({ text, at, until, x, y, size, tone = 'gold', ls = 0.12, rule, vertical, dur = 0.55, glow = 0.35, rotY, rotX = 16, anim: jy = '缩小II' }) => {
+const Hero: React.FC<{ text: string; at: number; until: number; x: number; y: number; size: number; tone?: Tone; ls?: number; rule?: boolean; vertical?: boolean; dur?: number; glow?: number; rotY?: number; rotX?: number; anim?: JyIn; flat?: boolean }> = ({ text, at, until, x, y, size, tone = 'gold', ls = 0.12, rule, vertical, dur = 0.55, glow = 0.35, rotY, rotX = 16, anim: jy = '缩小II', flat }) => {
   const t = useT(), rose = React.useContext(RoseCtx);
   if (t < at || t > until) return null;
   if (rose && tone === 'gold' && y >= 560 && Math.abs(x - 960) < 350) tone = 'cream';   // 胸口的字：玫红叠在她的玫红外套上会看不见 → 米黄
@@ -321,7 +322,8 @@ const Hero: React.FC<{ text: string; at: number; until: number; x: number; y: nu
   const m = p * 140 - 20;
   const mask = vertical ? `linear-gradient(180deg, #000 ${m - 20}%, transparent ${m + 8}%)` : `linear-gradient(90deg, #000 ${m - 20}%, transparent ${m + 8}%)`;
   const ry0 = rotY ?? (x < W * 0.4 ? 32 : x > W * 0.6 ? -32 : -16);
-  const ry = ry0 * (1 + 0.6 * (1 - p)) + Math.sin((t - at) * 0.9) * 3, rx = rotX * (1 + 0.5 * (1 - p));
+  // flat：方正、不斜、不晃（Marketing V2，Reagan 12-10：「字不要打斜，方正它」）
+  const ry = flat ? 0 : ry0 * (1 + 0.6 * (1 - p)) + Math.sin((t - at) * 0.9) * 3, rx = flat ? 0 : rotX * (1 + 0.5 * (1 - p));
   const blur = e.blur + (1 - out) * 8, o = out * e.op;
   const n = Math.max(10, Math.round(size / 12)), step = size / 130;
   const [s1, s2] = rose ? [R_FACE[tone][1], R_FACE[tone][2]] : SIDE[tone];
@@ -968,7 +970,7 @@ const PhotoWall: React.FC<{ shots: [string, number, number, string][]; base: num
 };
 // 照片整张当背景、她本人（抠像）站在照片前面，外圈撕纸边（Reagan 10-31：照片段要像「投资产品」那张；颜色要跟前面一样，不要压暗）
 // PhotoBG 放人后层（behind），PaperEdge 放前景（只在画面边缘，离脸远）
-const PhotoBG: React.FC<{ shots: [string, number, number, string][] }> = ({ shots }) => {
+const PhotoBG: React.FC<{ shots: [string, number, number, string][]; card?: boolean }> = ({ shots, card }) => {
   // 照片之间可以空一段回到她本人（每段 B-roll ≤3 秒，Reagan 10-31）；接连的两张才交叉淡入
   const t = useT();
   if (React.useContext(IntroV2)) {
@@ -989,6 +991,20 @@ const PhotoBG: React.FC<{ shots: [string, number, number, string][] }> = ({ shot
                 if (t < a - 0.01 || t >= b) return null;
         // jump：硬切 + 一下冲进来（1.22 → 1.04，0.18 秒）+ 白闪，不用淡入（Reagan 10-31：「要 jump jump jump」）
         const kb = 1.04 + 0.18 * (1 - ease(t, a, 0.18, Easing.out(Easing.cubic))) + 0.05 * ease(t, a + 0.18, b - a, eio), fl = 0.55 * (1 - ease(t, a, 0.14));
+        if (card) {
+          // 金框卡片（HANDOFF 2-12：原图只有 600×400，整张撑满会糊）：照片放在中间 1040×693 金框里，不放大；底下铺同一张照片放大糊掉当背景（Reagan 12-10「照片有一点蒙」）
+          const ck = 1 + 0.06 * (1 - ease(t, a, 0.18, Easing.out(Easing.cubic))) + 0.02 * ease(t, a + 0.18, b - a, eio), CW = 1040, CH = 693;
+          const url = `url(${staticFile(`suyenph/${id}.jpg`)})`;
+          return (
+            <AbsoluteFill key={a}>
+              <AbsoluteFill style={{ backgroundImage: url, backgroundSize: 'cover', backgroundPosition: 'center', transform: 'scale(1.15)', filter: 'blur(26px) brightness(0.5) saturate(1.1)' }} />
+              <div style={{ position: 'absolute', left: 960 - CW / 2, top: 590 - CH / 2, width: CW, height: CH, transform: `scale(${ck})`,
+                            border: '6px solid #E8C77E', borderRadius: 6, boxShadow: '0 0 0 2px rgba(232,199,126,0.35), 0 24px 60px rgba(0,0,0,0.6)',
+                            backgroundImage: url, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'saturate(1.05) brightness(1.04) contrast(1.03)' }} />
+              <AbsoluteFill style={{ background: '#FFF6E0', opacity: fl }} />
+            </AbsoluteFill>
+          );
+        }
         return (
           <AbsoluteFill key={a}>
             <AbsoluteFill style={{ backgroundImage: `url(${staticFile(`suyenph/${id}.jpg`)})`, backgroundSize: 'cover', backgroundPosition: 'center', transform: `scale(${kb})`, filter: 'saturate(1.05) brightness(1.04)' }} />

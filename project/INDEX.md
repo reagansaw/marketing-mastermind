@@ -6,3 +6,4 @@
 |---|---|---|---|
 | suyen2027conference | 林舒苑 · 奇门遁甲战略导师（课程／个人 IP） | 央视宣传片导演（横版）／爆款短视频导师（竖版） | 见 `project/suyen2027conference/DRIVE.md` |
 | aigoal | aigoal.ai 产品 / 品牌（待确认） | 专业产品宣传片导演 | 待填 |
+| 遁甲龟丞相 | AI 短剧系列 IP（卖什么待填） | AI 短剧爆款导演 | 待填（工作夹 ~/Downloads/遁甲龟丞相） |

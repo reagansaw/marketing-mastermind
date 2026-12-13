@@ -1,0 +1,330 @@
+{
+"shots": [
+{
+"f": 0,
+"d": 106,
+"file": "shots/s00_tia_1.mp4"
+},
+{
+"f": 106,
+"d": 121,
+"file": "shots/s01_tia_52.mp4"
+},
+{
+"f": 227,
+"d": 85,
+"file": "shots/s02_rec_82.mp4"
+},
+{
+"f": 312,
+"d": 113,
+"file": "shots/s03_tia_17.mp4"
+},
+{
+"f": 425,
+"d": 57,
+"file": "shots/s04_tia_37.mp4"
+},
+{
+"f": 482,
+"d": 131,
+"file": "shots/s05_kl_37.mp4"
+},
+{
+"f": 613,
+"d": 107,
+"file": "shots/s06_mel_37.mp4"
+},
+{
+"f": 720,
+"d": 91,
+"file": "shots/s07_rec_107.mp4"
+},
+{
+"f": 811,
+"d": 152,
+"file": "shots/s08_mel_7.mp4"
+},
+{
+"f": 963,
+"d": 105,
+"file": "shots/s09_tia_32.mp4"
+},
+{
+"f": 1067,
+"d": 128,
+"file": "shots/s10_mel_82.mp4"
+},
+{
+"f": 1195,
+"d": 112,
+"file": "shots/s11_kl_62.mp4"
+},
+{
+"f": 1307,
+"d": 92,
+"file": "shots/s12_rec_12.mp4"
+},
+{
+"f": 1398,
+"d": 137,
+"file": "shots/s13_hup_52.mp4"
+},
+{
+"f": 1536,
+"d": 64,
+"file": "shots/s14_kl_82.mp4"
+},
+{
+"f": 1600,
+"d": 93,
+"file": "shots/s15_kl_2.mp4"
+},
+{
+"f": 1693,
+"d": 126,
+"file": "shots/s16_mel_52.mp4"
+},
+{
+"f": 1818,
+"d": 125,
+"file": "shots/s17_rec_77.mp4"
+},
+{
+"f": 1944,
+"d": 46,
+"file": "shots/s18_rec_82.mp4"
+},
+{
+"f": 1990,
+"d": 83,
+"file": "shots/s19_tia_82.mp4"
+},
+{
+"f": 2073,
+"d": 71,
+"file": "shots/s20_tia_52.mp4"
+},
+{
+"f": 2144,
+"d": 120,
+"file": "shots/s21_hup_57.mp4"
+},
+{
+"f": 2264,
+"d": 86,
+"file": "shots/s22_rec_102.mp4"
+},
+{
+"f": 2350,
+"d": 82,
+"file": "shots/s23_mel_87.mp4"
+},
+{
+"f": 2432,
+"d": 140,
+"file": "shots/s24_tia_92.mp4"
+},
+{
+"f": 2572,
+"d": 165,
+"file": "shots/s25_mel_67.mp4"
+},
+{
+"f": 2736,
+"d": 202,
+"file": "shots/s26_tia_117.mp4"
+},
+{
+"f": 2939,
+"d": 110,
+"file": "shots/s27_tia_97.mp4"
+},
+{
+"f": 3048,
+"d": 108,
+"file": "shots/s28_eco_52.mp4"
+},
+{
+"f": 3157,
+"d": 108,
+"file": "shots/s29_mel_92.mp4"
+},
+{
+"f": 3265,
+"d": 126,
+"file": "shots/s30_rec_21.mp4"
+},
+{
+"f": 3391,
+"d": 104,
+"file": "shots/s31_kl_67.mp4"
+},
+{
+"f": 3494,
+"d": 132,
+"file": "shots/s32_hup_77.mp4"
+},
+{
+"f": 3626,
+"d": 100,
+"file": "shots/s33_rec_122.mp4"
+},
+{
+"f": 3727,
+"d": 71,
+"file": "shots/s34_rec_152.mp4"
+},
+{
+"f": 3798,
+"d": 55,
+"file": "shots/s35_rec_57.mp4"
+},
+{
+"f": 3853,
+"d": 131,
+"file": "shots/s36_rec_87.mp4"
+},
+{
+"f": 3984,
+"d": 68,
+"file": "shots/s37_eco_62.mp4"
+},
+{
+"f": 4052,
+"d": 42,
+"file": "shots/s38_rec_197.mp4"
+},
+{
+"f": 4095,
+"d": 84,
+"file": "shots/s39_rec_192.mp4"
+},
+{
+"f": 4178,
+"d": 114,
+"file": "shots/s40_tia_7.mp4"
+},
+{
+"f": 4292,
+"d": 77,
+"file": "shots/s41_tia_142.mp4"
+},
+{
+"f": 4369,
+"d": 104,
+"file": "shots/s42_tia_202.mp4"
+},
+{
+"f": 4473,
+"d": 90,
+"file": "shots/s43_eco_52.mp4"
+},
+{
+"f": 4564,
+"d": 54,
+"file": "shots/s44_img_12.mp4"
+},
+{
+"f": 4618,
+"d": 46,
+"file": "shots/s45_img_32.mp4"
+},
+{
+"f": 4664,
+"d": 45,
+"file": "shots/s46_eco_82.mp4"
+},
+{
+"f": 4709,
+"d": 105,
+"file": "shots/s47_mel_122.mp4"
+},
+{
+"f": 4814,
+"d": 149,
+"file": "shots/s48_img_17.mp4"
+},
+{
+"f": 4962,
+"d": 98,
+"file": "shots/s49_img_22.mp4"
+},
+{
+"f": 5060,
+"d": 112,
+"file": "shots/s50_mel_102.mp4"
+},
+{
+"f": 5172,
+"d": 90,
+"file": "shots/s51_tia_42.mp4"
+},
+{
+"f": 5262,
+"d": 41,
+"file": "shots/s52_eco_37.mp4"
+},
+{
+"f": 5303,
+"d": 23,
+"file": "shots/s53_tia_177.mp4"
+},
+{
+"f": 5326,
+"d": 21,
+"file": "shots/s54_tia_202.mp4"
+},
+{
+"f": 5347,
+"d": 23,
+"file": "shots/s55_kl_47.mp4"
+},
+{
+"f": 5370,
+"d": 109,
+"file": "shots/s56_tia_167.mp4"
+},
+{
+"f": 5479,
+"d": 118,
+"file": "shots/s57_eco_12.mp4"
+},
+{
+"f": 5597,
+"d": 114,
+"file": "shots/s58_eco_62.mp4"
+},
+{
+"f": 5712,
+"d": 69,
+"file": "shots/s59_eco_47.mp4"
+},
+{
+"f": 5780,
+"d": 67,
+"file": "shots/s60_tia_187.mp4"
+},
+{
+"f": 5847,
+"d": 131,
+"file": "shots/s61_rec_162.mp4"
+},
+{
+"f": 5978,
+"d": 74,
+"file": "shots/s62_eco_42.mp4"
+},
+{
+"f": 6053,
+"d": 100,
+"file": "shots/s63_img_7.mp4"
+},
+{
+"f": 6153,
+"d": 66,
+"file": "shots/s64_img_37.mp4"
+}
+],
+"cta": "shots/cta.mp4"
+}

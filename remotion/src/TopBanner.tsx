@@ -3,11 +3,12 @@ import { AbsoluteFill, Img, staticFile, delayRender, continueRender } from 'remo
 
 // 上 banner（2000×667）：原图把中间字盖掉，换成每集的题目 + 痛点。版式照原图：金色胶囊 / 金色大字 / 深红胶囊
 // sub 留空 → 两行版 TwoLine（12-11 学员见证：左上「学员见证」胶囊 + 放大的大字），见文件底部
-export type TopBannerProps = { pill: string; main: string; sub?: string; v2?: boolean };
+export type TopBannerProps = { pill: string; main: string; sub?: string; v2?: boolean; v3?: boolean };
 const BG = '#CD3751';
 const GOLD = 'linear-gradient(180deg, #FFF6DA 0%, #FFE08A 40%, #F2B640 62%, #C9821E 100%)';
 
-export const TopBanner: React.FC<TopBannerProps> = ({ pill, main, sub, v2 }) => {
+export const TopBanner: React.FC<TopBannerProps> = ({ pill, main, sub, v2: v2in, v3 }) => {
+  const v2 = v2in && !v3;
   const [h] = React.useState(() => delayRender('top-banner-font'));
   React.useEffect(() => {
     new FontFace('LTH', `url(${staticFile('ivyga/fonts/LantingheiSC-Heavy.ttf')})`).load()
@@ -17,9 +18,10 @@ export const TopBanner: React.FC<TopBannerProps> = ({ pill, main, sub, v2 }) => 
   const mainSize = Math.min(150, 1280 / main.length);
   return (
     <AbsoluteFill style={{ background: BG }}>
-      <Img src={staticFile(v2 ? 'suyenc/banner_top_v2.webp' : 'suyenc/banner_top.webp')} style={{ width: 2000, height: 667 }} />
+      <Img src={staticFile(v3 ? 'suyenc/banner_top_v3_clean.png' : v2 ? 'suyenc/banner_top_v2.webp' : 'suyenc/banner_top.webp')} style={{ width: 2000, height: 667 }} />
+      {/* v3（12-10 Reagan）：底图已经去掉云纹和原字，只留左罗盘、右上卫星、右下地球 → 不用盖字 */}
       {/* 盖掉原来的字：两块羽化的底色，避开左边罗盘、右边卫星和地球 */}
-      {!v2 && <svg width={2000} height={667} style={{ position: 'absolute', inset: 0 }}>
+      {!v2 && !v3 && <svg width={2000} height={667} style={{ position: 'absolute', inset: 0 }}>
         <defs><filter id="fe" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14" /></filter></defs>
         <g filter="url(#fe)" fill={BG}>
           <rect x={318} y={82} width={1335} height={300} rx={30} />
@@ -45,7 +47,7 @@ export const TopBanner: React.FC<TopBannerProps> = ({ pill, main, sub, v2 }) => 
         <image href={staticFile('suyenc/banner_top_v2.webp')} width={2000} height={667} filter="url(#cover)" mask="url(#tb)" />
       </svg>}
       {/* 整块缩到 0.86、以 1:1 版裁切的中线（y≈277）为中心，上下各留一点红色空隙 */}
-      <div style={{ position: 'absolute', left: 300, width: 1400, top: 92, display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: 'LTH', transform: v2 ? 'translateY(-8px) scale(0.8)' : 'scale(0.86)', transformOrigin: '700px 185px' }}>  {/* v2（11-09 新 banner）：缩到 0.8 往上 8px，下面红色空隙多一点 */}
+      <div style={{ position: 'absolute', left: 300, width: 1400, top: 92, display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: 'LTH', transform: (v2 || v3) ? 'translateY(-8px) scale(0.8)' : 'scale(0.86)', transformOrigin: '700px 185px' }}>  {/* v2（11-09 新 banner）：缩到 0.8 往上 8px，下面红色空隙多一点 */}
         <div style={{ padding: '10px 70px 14px', borderRadius: 60, background: 'linear-gradient(180deg, #FFF3D0 0%, #F6D489 55%, #E2AE55 100%)',
           boxShadow: '0 6px 14px rgba(90,10,20,0.35), inset 0 2px 0 rgba(255,255,255,0.8)', transform: 'skewX(-8deg)' }}>
           <div style={{ fontSize: 84, color: '#8E1424', letterSpacing: '0.02em', lineHeight: 1.1, textShadow: '0 2px 0 rgba(255,255,255,0.35)' }}>{pill}</div>

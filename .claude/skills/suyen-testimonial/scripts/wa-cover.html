@@ -1,0 +1,11 @@
+<meta charset=utf-8><style>@font-face{font-family:L;src:url(f.ttf)}*{margin:0;box-sizing:border-box}body{width:2000px;height:2000px;overflow:hidden;background:radial-gradient(circle at 1330px 800px,#E2586A 0,#CF4257 620px,#B42238 1500px);font-family:L;position:relative}
+div,img,svg{position:absolute;white-space:nowrap}.g{background:linear-gradient(180deg,#FFF6DA,#F7DFA6 55%,#EBC27A);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 10px rgba(90,5,20,.45))}
+.p{background:linear-gradient(90deg,#EBC98F,#FFF1CF 50%,#F0D3A0);color:#B3202F;border-radius:120px;text-align:center}</style>
+<img src=cut.png style="left:{{X}}px;top:{{Y}}px;width:{{W}}px;filter:drop-shadow(0 10px 30px rgba(90,0,20,.35))">
+<div class=p style="left:112px;top:104px;width:430px;height:112px;line-height:112px;font-size:70px;letter-spacing:4px">学员见证</div>
+<div class=g style="left:104px;top:244px;font-size:192px;line-height:214px">{{H1}}<br>{{H2}}</div>
+<div style="left:76px;top:790px;font-size:104px;line-height:142px;color:#fff;text-shadow:0 4px 14px rgba(90,0,20,.6)">「{{Q1}}<br><span style="margin-left:104px">{{Q2}}</span><br><span style="margin-left:104px;color:#FFE3A0;font-size:124px">{{Q3}}</span>」</div>
+<div style="left:0;top:1540px;width:2000px;height:460px;background:linear-gradient(180deg,#A3182D,#8A0F22);border-top:8px solid #F3D59B"></div>
+<div class=p style="left:{{TAGX}}px;top:1366px;width:760px;height:104px;line-height:104px;font-size:66px;box-shadow:0 8px 20px rgba(80,0,15,.4)">学员 {{NAME}}</div>
+<div class=p style="left:210px;top:1654px;width:1580px;height:226px;line-height:226px;font-size:124px" id=cta>{{CTA}}</div>
+<script>document.fonts.ready.then(()=>{let f=124;const r=document.createRange();r.selectNodeContents(cta);if(r.getBoundingClientRect().width>1530)while(r.getBoundingClientRect().width>1440&&f>60)cta.style.fontSize=--f+"px"})</script>
