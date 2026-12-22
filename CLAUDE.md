@@ -9,13 +9,15 @@
 | 横版 16:9 广告（C0001–C0048） | `project/suyen2027conference/HANDOFF.md`（301 行，全部是 Reagan 批注过的，是唯一的规则来源） |
 | 竖版内容片 / reels（C0049–C0060，玫红模板） | `project/suyen2027conference/skills/suyen-content-rose/SKILL.md` |
 | 1:1 上下 banner 版 | `project/suyen2027conference/docs/1比1-上下banner.md` |
-| 奇门充电 每日 Reels（影片＋封面＋上下 banner → 文案 → aigoal 排程） | skill `qimen-chongdian`（`.claude/skills/qimen-chongdian/`） |
-| 学员见证 testimonial（1:1 影片 60 秒内＋Email/IG/FB/WhatsApp 文案＋aigoal 排程） | skill `suyen-testimonial`（`.claude/skills/suyen-testimonial/`） |
+| 奇门充电 每日 Reels（影片＋封面＋上下 banner → 文案 → aigoal 排程） | skill `qimen-chongdian`（`project/suyen2027conference/skills/qimen-chongdian/`） |
+| 学员见证 testimonial（1:1 影片 60 秒内＋Email/IG/FB/WhatsApp 文案＋aigoal 排程） | skill `suyen-testimonial`（`project/suyen2027conference/skills/suyen-testimonial/`） |
 | 剧情广告（戏剧开头 → 老师 → CTA、上下 banner、FB 文案） | `project/suyen2027conference/skills/suyen-drama-ad/SKILL.md` |
 | 落地页 / lead magnet / webinar 报名页 | `project/suyen2027conference/skills/suyen-landing/SKILL.md` |
 | WhatsApp 预热 / 提醒讯息 | `project/suyen2027conference/skills/suyen-whatsapp/SKILL.md` |
-| 奇门解盘 1对1 上下格访谈片（4 个版本） | skill `qimen-jiepan-1on1`（`.claude/skills/qimen-jiepan-1on1/`） |
-| 竖版片尾 CTA（留言「正能量」，不带 BGM） | skill `suyen-cta`（`.claude/skills/suyen-cta/`） |
+| 奇门解盘 1对1 上下格访谈片（4 个版本） | skill `qimen-jiepan-1on1`（`project/suyen2027conference/skills/qimen-jiepan-1on1/`） |
+| 竖版片尾 CTA（留言「正能量」，不带 BGM） | skill `suyen-cta`（`project/suyen2027conference/skills/suyen-cta/`） |
+| 通用的 skill：钩子、剧本、lead magnet、落地页、WhatsApp、找爆款、画布、剪辑、排程、看数据、AI IP 剧组 | `skills/<名字>/SKILL.md`（27 个，会自动载入） |
+| 这支片缺什么档案 | `python3 tools/missing.py <project> <片种>`（清单在 `project/<name>/素材清单.md`） |
 | 任何新片子要定结构／镜头／节奏（含 webinar、长片） | skill `selling-video-craft`（效果型三段框架、有效画面、赛马） |
 | 要写给模型的指令（口播、分镜、AI 生成画面、复刻爆款） | skill `ai-prompt-formula`（六要素公式、七大专家、Seedance 提示词） |
 | Suyen 的素材 / 原片 / 品牌档在哪个 Drive | `project/suyen2027conference/DRIVE.md`（链接总表，新链接也贴这里） |
@@ -29,16 +31,24 @@
 ## 目录
 
 ```
-project/suyen2027conference/        手册、文案、分镜检查图、每一集的剪片产生器（pipeline/epN/、content/）
-remotion/             Remotion 工程（真正的合成在这里）
-  src/                *.tsx 合成 + *.json（逐帧脸位置 face、圆框轨迹 track、字幕 subs）
-  public/             素材：suyenh(横版成片) suyenc(竖版) suyenbr(B-roll) suyenph(照片) sfx22(音效) audio(BGM) ivyga/fonts(兰亭黑)
-  scripts/            render.mjs（渲整支）、stills.mjs（抽检查图）
-  out/                渲出来的 raw 片和检查图
-tools/                抠像和追踪：subjectmatte / facetrack（Swift，要先编译）、gate_matte.py、dechair.py
-studio/               studio.aigoal.ai 的 API 和建 B-roll 画布的脚本
-bgm/                  通用音效库（sfx-index.json 是索引）
+skills/<名字>/          通用 skill：任何 project 都能用
+project/<名字>/         一个客户／系列一个资料夹：EXPERTS.md、素材清单.md、文案、手册
+  skills/               只有这个 project 用的 skill（舒苑 8 个）
+.claude/skills/         捷径，指去上面两个地方，Claude 靠它自动载入。不要在这里放真的档案
+remotion/  tools/  studio/  bgm/    做片的程式：合成、抠像追踪、建画布、音效索引
 ```
+
+- 新的通用 skill 放 `skills/`；只给一个 project 用的放 `project/<名字>/skills/`。放好后在 repo 根目录补捷径：`ln -s ../../skills/<名字> .claude/skills/<名字>`（project 的是 `../../project/<名字>/skills/<skill>`）。
+- 同一个 skill 只留一份，不要复制到两个地方。
+
+## GitHub 只放文字
+
+- **只进 GitHub 的**：skill、文案、剧本、分镜、JSON、程式。
+- **不进 GitHub 的**：照片、影片、声音、字体、PDF、做好的成片、画布的产出。`.gitignore` 已经挡掉，不要用 `git add -f` 硬加。
+- **开工前先查缺什么**：`python3 tools/missing.py <project> <片种>`。把「缺」和「要给」的一次列给用户，讲明每样是什么；没有的不要自己编，也不要拿别的档顶替。用户给了才放进清单写的位置，开始做。
+- 用户给的档和做出来的东西（图、片、PDF、从 studio 下载的结果），放 `~/Downloads/<project>/<这一支的名字>/`，**不存进 repo**。skill 里写「当前文件夹」「输出文件夹」「结果/」的，都用这个位置。完成版交去哪里，照该 project 的手册。
+- Remotion 出的片和检查图写 `out/…` 就好：`remotion/out` 是捷径，真的位置是 `~/Downloads/marketing-mastermind-出片/`，第一次出片会自动建。
+- 新的片种用到固定的档案，就在 `project/<名字>/素材清单.md` 加一行。
 
 ## 常用指令
 
@@ -46,7 +56,7 @@ bgm/                  通用音效库（sfx-index.json 是索引）
 
 ```bash
 npm run dev                                                   # Remotion Studio（预览）
-nice -n 19 node scripts/stills.mjs '[["SuyenEp2","sb_00.30",0.3]]'   # 抽检查图 → out/stills/
+nice -n 19 node scripts/stills.mjs '[["SuyenEp2","sb_00.30",0.3]]'   # 抽检查图 → out/stills/（在 Downloads）
 CONCURRENCY=2 nice -n 19 node scripts/render.mjs SuyenEp2 out/ep2-raw.mp4   # 渲整支；FRAMES=起-止 只渲一段
 ```
 

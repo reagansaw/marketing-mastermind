@@ -74,7 +74,7 @@ ffmpeg -ss 28.3 -t 2.6 -i ~/Downloads/IMG_1685.MOV -an -threads 2 -vf "crop=1080
 
 - **单独出一支**（合成名 `SuyenQmCta`，`Root.tsx` 里登记 `durationInFrames={framesQmCta}`）：
   ```bash
-  nice -n 19 node scripts/render.mjs SuyenQmCta ../qimen-1on1/out/CTA-单独-无BGM-v1.mp4
+  nice -n 19 node scripts/render.mjs SuyenQmCta out/qimen-1on1/CTA-单独-无BGM-v1.mp4
   ```
 - **接在整支片后面**：最后一个镜头放 `<QmCta />`，长度 `CTA_SEC`（9.3 秒）；片子的配乐在 CTA 前 24 格到前 2 格淡掉（奇门解盘的 `qm1.tsx` 就是这样写）。
 

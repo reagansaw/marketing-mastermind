@@ -43,7 +43,7 @@ description: Master Suyen（林舒苑）「剧情广告」的完整做法——�
 写完一定跑：
 
 ```bash
-python3 ~/.claude/skills/drama/scripts/check_script.py 怒-小人/剧本-v2.md
+python3 <repo>/skills/drama/scripts/check_script.py 怒-小人/剧本-v2.md
 ```
 
 **防空白的写法**（三支都在同一种地方空掉：电话响、有人走进来、反应镜头）：在「画面」那一栏写明「他话还没讲完，手机已经在响」「大家还在笑，老板就走进来开口」。这样还是会空一两段，剪的时候再剪掉（第 6 节）。

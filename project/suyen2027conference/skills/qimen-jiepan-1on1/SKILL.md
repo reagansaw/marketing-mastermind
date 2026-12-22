@@ -338,7 +338,7 @@ ffmpeg -i ~/Movies/"Void (BGM).mp3" -t 125 -c:a libmp3lame -b:a 192k remotion/pu
 
 ```bash
 cd remotion && zsh render4.sh v6        # 4 支，一支一支跑
-zsh check.sh ../qimen-1on1/out/*-v6.mp4
+zsh check.sh out/qimen-1on1/*-v6.mp4
 ```
 
 - 每支约 90–96MB（crf 16）。

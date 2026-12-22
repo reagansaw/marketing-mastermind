@@ -21,7 +21,7 @@ description: Master Suyen（林舒苑）竖版内容片模板「玫红 style 2�
 | 颜色 | 她简介海报：玫红 `#D2405A`、深玫红 `#A82745`、米黄 `#F3E6C4`、藏青 `#1F2B45`、蝴蝶渐层（橙→玫红→紫）、青海波底纹 |
 | 字体 | 兰亭黑特粗 Lantinghei SC Heavy（`LTH`），全部字都用它 |
 | 代码 | `remotion/src/SuyenContent.tsx`（模板 + 两支定稿）；剪片 `content/` |
-| 定稿样片 | `SuyenC55`（内容① 防骗 4 符号，55.4s）、`SuyenC57`（内容② 年度关键字，57.5s）。检查图在 `examples/`（n55-*、n57-*） |
+| 定稿样片 | `SuyenC55`（内容① 防骗 4 符号，55.4s）、`SuyenC57`（内容② 年度关键字，57.5s）。检查图不进 repo，要看就请用户给 |
 
 同一个档里还有 **style 1 东方暗金**（`SuyenC57S1`，墨黑 + 金 + 朱砂、背景压暗、金罗盘、金尘）。Reagan 要的模板是 **style 2 玫红**；他点名才用 style 1。切换方式：合成最上面 `applyTheme(1|2)`。
 
@@ -286,6 +286,6 @@ bash content/render_eps.sh c51a              # 点头后：渲染 + 母带 + 手
 
 ## 7. 新电脑把这个 skill 装进 Claude Code
 ```bash
-mkdir -p ~/.claude/skills && ln -s "$(pwd)/skills/suyen-content-rose" ~/.claude/skills/suyen-content-rose   # 在 repo 根目录跑
+mkdir -p ~/.claude/skills && ln -s "$(pwd)/project/suyen2027conference/skills/suyen-content-rose" ~/.claude/skills/suyen-content-rose   # 在 repo 根目录跑
 ```
 （或者直接在 repo 里开 Claude Code，`CLAUDE.md` 会指到这里。）

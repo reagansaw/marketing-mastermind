@@ -84,12 +84,12 @@ skills/suyen-landing/
   templates/webinar/vip.html       ← VIP 升级页（进度条、价钱、特权清单、「不用了」链接）
   templates/webinar/thanks.html    ← 登记成功页（加社群、记日历、当天准备）
   examples/yunshi-guide/           ← 填好的范例：《1岁到100岁运势指南》（文案是草稿，Community 链接未给）
-                                      preview-*-mobile.jpg 是 390 宽手机截图
+                                      照片不进 repo：cover.jpg（封面）、suyen-stage.jpg（老师照）请用户给
 ```
 
 ## 6. 装进 Claude Code
 
 ```bash
-mkdir -p ~/.claude/skills && ln -s "$(pwd)/skills/suyen-landing" ~/.claude/skills/suyen-landing   # 在 suyen repo 根目录跑
+mkdir -p ~/.claude/skills && ln -s "$(pwd)/project/suyen2027conference/skills/suyen-landing" ~/.claude/skills/suyen-landing   # 在 suyen repo 根目录跑
 ```
-本机预览：`python3 -m http.server 8978 --directory skills/suyen-landing` → 打开 `http://localhost:8978/examples/yunshi-guide/optin.html`，浏览器调成手机宽度看。
+本机预览：`python3 -m http.server 8978 --directory project/suyen2027conference/skills/suyen-landing` → 打开 `http://localhost:8978/examples/yunshi-guide/optin.html`，浏览器调成手机宽度看。

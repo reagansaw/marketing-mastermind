@@ -2,9 +2,11 @@
 import path from 'node:path';
 import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { linkOut } from './outdir.mjs';
 import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+linkOut(root);
 const [id, out] = process.argv.slice(2);
 const serveUrl = await bundle({ entryPoint: path.join(root, process.env.ENTRY || 'src/index.ts'), publicDir: process.env.PUBLIC_DIR || path.join(root, 'public') });
 try {

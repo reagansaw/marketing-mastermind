@@ -1,25 +1,48 @@
 .DS_Store
 __pycache__/
+*.pyc
 .env
+.vscode/
+node_modules/
+.claude/worktrees/
+
+# GitHub 只放文字：照片、影片、声音、字体、文件一律不进 repo
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.heic
+*.psd
 *.mp4
 *.mov
-*.MOV
+*.webm
 *.m4a
 *.mp3
 *.wav
-*.pyc
+*.aac
+*.ttf
+*.otf
+*.ttc
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+*.zip
 
-# 依赖和暂存
-node_modules/
-remotion/out/
-.vscode/
+# 大写副档名（相机出来的档）
+*.PNG
+*.JPG
+*.JPEG
+*.HEIC
+*.MP4
+*.MOV
 
-# 版权字体
-remotion/public/ivyga/fonts/
-
-# 原片和成片（太大）
-remotion/public/suyenh/
-
-# 编译出来的 Swift 工具
+# 原片、出片、编译出来的工具
+/raw/
+remotion/out
+qimen-1on1/
+remotion/public/
 tools/subjectmatte
 tools/facetrack
+tools/headtrack

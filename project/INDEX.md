@@ -1,6 +1,6 @@
 # project 索引
 
-每开一个新 project：先跑 skill `new-project-intake` 问卷 → 建 `project/<name>/EXPERTS.md` → 在这里加一行。
+每开一个新 project：先跑 skill `new-project-intake` 问卷 → 建 `project/<name>/EXPERTS.md` 和 `素材清单.md` → 在这里加一行。
 
 | project | 卖什么 | 主身份（导演） | 素材 Drive |
 |---|---|---|---|

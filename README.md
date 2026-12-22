@@ -1,10 +1,25 @@
-# video-editor
+# marketing-mastermind
 
-剪片的做法（skills）。每个文件夹是一种片的完整做法：步骤、规矩、脚本、代码。
+做 marketing 的做法、文案和做片程式。**只放文字，照片和影片都不在这里。**
 
-| Skill | 做什么 |
+| 资料夹 | 里面是什么 |
 |---|---|
-| [qimen-jiepan-1on1](skills/qimen-jiepan-1on1/SKILL.md) | Master Suyen「奇门解盘 1对1」竖版上下格访谈片，一次出 4 支：原版、Seedance 2.5 换人版、原版马赛克、Seedance 版马赛克 |
-| [suyen-cta](skills/suyen-cta/SKILL.md) | Master Suyen 竖版片的片尾 CTA：9.3 秒、她的真声、留言打上「正能量」、现场卡 4 段轮播、不带 BGM。可以单独出一支，也可以接在任何一支片后面 |
+| `skills/` | 通用 skill，任何 project 都能用 |
+| `project/suyen2027conference/` | 舒苑：手册、文案、专用 skill |
+| `project/遁甲龟丞相/` | 遁甲龟丞相 AI 短剧 |
+| `remotion/` `tools/` `studio/` `bgm/` | 做片的程式 |
+| `skills-总览.html` | marketing 四步流程和全部 skill 的总览，用浏览器打开 |
 
-这里只放做法、脚本和代码。原片、换人片、成片、BGM、钥匙都不放。
+## 换一台电脑
+
+```bash
+git clone --depth 1 https://github.com/reagansaw/marketing-mastermind.git
+```
+
+`--depth 1` 只拿最新版，不拉以前的大影片。然后看这支片缺什么档案：
+
+```bash
+python3 tools/missing.py suyen2027conference 横版广告
+```
+
+把缺的档案放进它写的位置就能做。要出片的话，再跑 `cd remotion && npm install`。规矩看 [CLAUDE.md](CLAUDE.md)。

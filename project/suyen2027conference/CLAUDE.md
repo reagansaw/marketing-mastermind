@@ -35,7 +35,7 @@
 | `2027 丁未年十二生肖/` · `2027 生肖求财方向指南/` | lead magnet 的文件 |
 | `Master Photo/` | 她的形象照 |
 
-repo 里已经同步一份：`remotion/public/suyenc/banner_bottom_2027.png`、`banner_top_2027.png`、`cta_card.mp4`、`content_thumbnail_sample.png`。
+这几样不在 GitHub，缺了就跟用户要（`python3 tools/missing.py suyen2027conference`），放在：`remotion/public/suyenc/banner_bottom_2027.png`、`banner_top_2027.png`、`cta_card.mp4`、`content_thumbnail_sample.png`。
 
 **只放完成版**（高码率、不要 crf 25 手机版），粗剪／检查图／赛马备选留在 `~/Downloads`。
 

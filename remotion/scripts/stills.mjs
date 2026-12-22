@@ -2,9 +2,11 @@
 import path from 'node:path';
 import { rmSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { linkOut } from './outdir.mjs';
 import { bundle } from '@remotion/bundler';
 import { renderStill, selectComposition } from '@remotion/renderer';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+linkOut(root);
 const shots = JSON.parse(process.argv[2]);
 const STILLS = process.env.STILLS_DIR || path.join(root, 'out/stills'); mkdirSync(STILLS, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.join(root, process.env.ENTRY || 'src/index.ts'), publicDir: process.env.PUBLIC_DIR || path.join(root, 'public') });

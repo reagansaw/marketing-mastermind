@@ -2,179 +2,545 @@
 <html lang="zh-Hans"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skill 总览</title>
-<meta name="claude:search" content="A catalogue of every skill, project and house rule in the marketing-mastermind repository, in Chinese. The reader searches and filters 17 numbered skills, opens each to see its requirements and problems, then reads project rules and a list of conflicts to fix. Rose and white, set in heavy Noto Sans SC. Also called skill inventory or skill audit.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<meta name="claude:search" content="A four-step marketing flow chart (problem, solution, leads, money model) followed by a catalogue of every skill, project and house rule in the marketing-mastermind repository, in Chinese. The reader searches and filters 35 numbered skills, opens each to see its requirements and problems, then reads project rules and a list of conflicts to fix. White cards on lilac-grey paper, a rose accent and one dark aubergine panel for the money model. Also called skill inventory or skill audit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0d14);--ink:light-dark(#2a1219,#f8ecee);--mute:light-dark(#6d525a,#c9adb4);--line:light-dark(#ecd5da,#4a2631);--soft:light-dark(#fdf1f3,#2a141c);--rose:light-dark(#b52a47,#ff8ba2);--navy:light-dark(#1f2b45,#c3d0ee);--field:#b52a47;--deep:#7f1a33;--warm:#f3e6c4}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+/* 布局：浅色纸面上放白卡片。四步流程是主角，第 4 步用深色卡收尾。玫红只给号码和可以点的东西，状态另外用绿、蓝、橙。 */
+color-scheme:light;
+--bg:#f5f3f7;--surface:#fff;--ink:#1e1526;--mute:#6c6277;--line:#e7e1ec;
+--accent:#c4245c;--accent-soft:#fbe8ef;--on-accent:#fff;
+--panel:#231630;--on-panel:#f6eef9;--on-panel-mute:#bbabc8;--panel-line:#46345c;--panel-accent:#ff8fb0;
+--ok:#0f766e;--ok-soft:#def3ef;--info:#3f51a3;--info-soft:#e6e9f8;--warn:#b45309;--warn-soft:#fdf0dc;
+--shadow:0 1px 2px rgb(30 21 38/.05),0 12px 30px -16px rgb(30 21 38/.2);
+--display:"Bricolage Grotesque","Noto Sans SC","PingFang SC",sans-serif;
+--body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141018;--surface:#1e1825;--ink:#f3edf7;--mute:#a99eb4;--line:#352b40;--accent:#ff7da4;--accent-soft:#3b1a2a;--on-accent:#2a0f1a;--panel:#2b1c3b;--panel-line:#503c68;--ok:#5fd4c4;--ok-soft:#12302d;--info:#a9b6ff;--info-soft:#1f2547;--warn:#f5b45f;--warn-soft:#3a2a12;--shadow:0 1px 2px rgb(0 0 0/.3),0 12px 30px -16px rgb(0 0 0/.7)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141018;--surface:#1e1825;--ink:#f3edf7;--mute:#a99eb4;--line:#352b40;--accent:#ff7da4;--accent-soft:#3b1a2a;--on-accent:#2a0f1a;--panel:#2b1c3b;--panel-line:#503c68;--ok:#5fd4c4;--ok-soft:#12302d;--info:#a9b6ff;--info-soft:#1f2547;--warn:#f5b45f;--warn-soft:#3a2a12;--shadow:0 1px 2px rgb(0 0 0/.3),0 12px 30px -16px rgb(0 0 0/.7)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC",sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+.band{padding-block:clamp(40px,6vw,72px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
 .in{max-width:1180px;margin:auto}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.12;font-weight:900}
-h2{font-size:clamp(25px,3.4vw,34px);line-height:1.2;font-weight:900;margin-bottom:8px}
-h3{font-size:17px;font-weight:700}
-.lead{max-width:44em;color:var(--mute);margin-bottom:22px}
-header{background:var(--field);color:#fff}
-header p{max-width:42em;margin-top:12px}
-.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
-.map section{background:var(--deep);padding:14px;border-radius:10px}
-.map h3{color:var(--warm);margin-bottom:8px}
-.map a{display:flex;gap:8px;align-items:baseline;color:#fff;text-decoration:none;padding:8px 0;border-top:1px solid #a94b62;font-size:15px;line-height:1.4}
-.map a:hover{text-decoration:underline}
-.map b{color:var(--warm);min-width:1.3em}
-@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map section:last-child{grid-column:1/-1}}
+h1,h2,.sub{font-family:var(--display);font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.1}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.25}
+h3{font-size:16px;font-weight:700}
+.lead{max-width:40em;color:var(--mute);margin:10px 0 26px}
+.sub{font-size:20px;margin:44px 0 16px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+
+/* 开头和流程图 */
+.hero{background:radial-gradient(70% 90% at 92% -10%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%),var(--bg);padding-top:clamp(36px,5vw,64px)}
+.eyebrow{font:600 13px var(--display);color:var(--accent);letter-spacing:.08em;margin-bottom:14px}
+.hero>.in>p:not(.eyebrow){max-width:36em;color:var(--mute);margin-top:14px;font-size:17px}
+.flow{list-style:none;padding:0;margin-top:38px;display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1.08fr) 54px minmax(0,1.4fr) 54px minmax(0,1.2fr)}
+.step{padding:18px;display:flex;flex-direction:column;gap:14px}
+.head{display:flex;align-items:center;gap:12px}
+.no{flex:none;width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent);font:800 15px var(--display);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.step h2{font-size:21px}
+.d{color:var(--mute);font-size:15px;line-height:1.55}
+.nodes{display:grid;gap:8px}
+.node{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.45;color:var(--mute)}
+.node b{display:block;font:700 15.5px var(--display);color:var(--ink)}
+.node.todo{background:none;border:1.5px dashed var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+.chip{min-width:36px;height:30px;padding:0 9px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--accent);font:700 13px var(--display);font-variant-numeric:tabular-nums;display:inline-grid;place-items:center;text-decoration:none;transition:background .15s,color .15s}
+.chip:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;color:var(--mute)}
+.arr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12.5px;line-height:1.3;color:var(--mute);text-align:center}
+.go{--c:var(--accent);--g:var(--on-accent);position:relative;width:100%;height:34px;display:grid;place-items:center}
+.go::before{content:"";position:absolute;inset:50% 0 auto;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 50%,transparent) 0 6px,transparent 6px 12px);animation:dash .7s linear infinite}
+.go b{position:relative;width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.go b::before{content:"";width:16px;height:16px;background:var(--g);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E")}
+.mm .go{width:auto;padding:5px 0}.mm .go::before{display:none}.mm .go b{transform:rotate(90deg)}
+.money{border-color:var(--panel);color:var(--on-panel);background:radial-gradient(55% 130% at 100% 0,rgb(255 143 176/.2),transparent 62%),var(--panel)}
+.money .no{background:rgb(255 255 255/.1);color:var(--panel-accent)}
+.money .d,.money .foot{color:var(--on-panel-mute)}
+.money .foot{border-color:var(--panel-line)}
+.money .node{display:block;background:rgb(255 255 255/.06);border:1px solid var(--panel-line);color:var(--on-panel-mute)}
+.money .node b{color:var(--on-panel)}
+.money .chip{background:none;border-color:var(--panel-line);color:var(--panel-accent)}
+.money .chip:hover{background:var(--panel-accent);border-color:var(--panel-accent);color:var(--panel)}
+.mm{display:grid}
+.mm .go{--c:rgb(255 255 255/.1);--g:var(--panel-accent)}.mm .go b{width:28px;height:28px}.mm .go b::before{width:13px;height:13px}
+.fork{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}
+.fork>span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgb(255 255 255/.1);color:var(--panel-accent);white-space:nowrap}
+@media(max-width:1100px){.flow{grid-template-columns:minmax(0,1fr)}.arr{flex-direction:row;gap:12px;padding:12px 0}.arr .go{width:auto}.arr .go::before{display:none}.go b{transform:rotate(90deg)}}
+
+/* 页内导航 */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-block:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;padding:8px 14px;border-radius:99px;color:var(--mute);font-size:15px;font-weight:500;text-decoration:none}
+nav a:hover{background:var(--surface);color:var(--ink)}
+
+/* Skill section */
+.st i{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.map section{padding:8px}
+.map h3{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px 8px;font-size:15px}
+.map em{font:600 13px var(--display);color:var(--mute);font-style:normal}
+.map a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4}
+.map a:hover{background:var(--bg)}
+.map b{flex:none;min-width:1.6em;font:700 14px var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.map{grid-template-columns:minmax(0,1fr)}}
-nav{border-bottom:1px solid var(--line);background:var(--bg);padding-inline:max(5vw,16px)}
-nav div{display:flex;gap:22px;overflow-x:auto}
-nav a{flex:none;padding:12px 0;color:var(--rose);font-weight:700;text-decoration:none}
-@media(min-width:901px){nav{position:sticky;top:0;z-index:2}}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-input,button{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
-input{flex:1 1 220px}
-button{cursor:pointer}
-button[aria-pressed=true]{background:var(--field);color:#fff;border-color:var(--field)}
-:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-#count{color:var(--mute);font-size:14px;margin-bottom:6px}
-details.sk{border-top:1px solid var(--line)}
-details.sk:last-child{border-bottom:1px solid var(--line)}
-.sk summary{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px 0;cursor:pointer;list-style:none}
+
+/* 全部 skill */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input,button{font:inherit;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+input{flex:1 1 240px;border-radius:12px;padding:8px 16px}
+input::placeholder{color:var(--mute)}
+button{cursor:pointer;border-radius:99px;padding:8px 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+button:hover{border-color:var(--accent)}
+button b{font:600 13px var(--display);color:var(--mute);font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button[aria-pressed=true] b{color:inherit;opacity:.8}
+#count{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.list{overflow:hidden}
+.sk{border-top:1px solid var(--line);margin-top:-1px}
+.sk summary{display:grid;grid-template-columns:40px minmax(0,1fr) auto 18px;gap:4px 16px;align-items:center;padding:16px 22px;cursor:pointer;list-style:none}
 .sk summary::-webkit-details-marker{display:none}
-.num{font-size:30px;font-weight:900;color:var(--rose);line-height:1}
-.sk summary strong{font-size:18px;font-weight:900}
-.sk summary p{color:var(--mute);line-height:1.5;font-size:15px}
-.st{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid}
-.auto{background:var(--navy);color:var(--bg);border-color:var(--navy)}.listed{color:var(--navy)}.lost{color:var(--rose)}
-.body{padding:0 0 24px 62px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px 36px}
-.body ul,.fmt ul{margin:6px 0 0;padding-left:1.2em}.body li,.fmt li{margin-bottom:5px}
-.body h3{color:var(--navy)}.body div>h3:not(:first-child){margin-top:16px}
-.bad h3{color:var(--rose)!important}
-.bad{background:var(--soft);padding:14px 16px;border-radius:10px;margin-top:16px}
-code{font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--mute)}
-@media(max-width:720px){.sk summary{grid-template-columns:36px minmax(0,1fr)}.st{grid-column:2;justify-self:start}.num{font-size:24px}.body{grid-template-columns:minmax(0,1fr);padding-left:0}}
-.soft{background:var(--soft)}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 32px;margin-bottom:34px}
-.rules p{color:var(--mute);font-size:15px}
-.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
-.fmt article{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px}
-.fmt article>p{color:var(--rose);font-weight:700;font-size:15px}
-.fmt li{font-size:15px}
-.sub{margin:36px 0 14px;font-size:21px;font-weight:900}
-.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;padding:18px 0;border-top:1px solid var(--line)}
-.fix p{max-width:46em}.fix h3{font-size:18px}
-@media(max-width:720px){.fix{grid-template-columns:minmax(0,1fr)}}
+.sk summary:hover{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.num{font:800 22px/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.sk strong{font-size:17px;font-weight:700}
+.kind{font-style:normal;font-size:12px;margin-left:8px;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);vertical-align:2px;white-space:nowrap}
+.sk summary p{color:var(--mute);font-size:14.5px;line-height:1.5}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.st i{width:6px;height:6px}
+.st.auto{background:var(--ok-soft);color:var(--ok)}.st.listed{background:var(--info-soft);color:var(--info)}.st.lost{background:var(--warn-soft);color:var(--warn)}
+.chev{width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;justify-self:center}
+.sk[open] .chev{transform:rotate(225deg)}
+.sk[open] summary{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.body{padding:20px 22px 26px 78px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 40px;font-size:15px}
+.body h3{font-size:13px;color:var(--mute);margin-bottom:6px}
+.body div>h3:not(:first-child){margin-top:18px}
+.body ul,.fmt ul{padding-left:1.2em}.body li,.fmt li{margin-bottom:5px}
+.bad{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:4px 12px 12px 4px;padding:14px 16px;margin-top:18px}
+.bad h3{color:var(--warn)}
+code{display:inline-block;font:12.5px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--mute);background:var(--bg);padding:4px 8px;border-radius:6px}
+@media(max-width:720px){.sk summary{grid-template-columns:30px minmax(0,1fr) 16px;padding:14px 16px;gap:6px 12px}.st{grid-column:2;grid-row:2;justify-self:start}.chev{grid-column:3;grid-row:1}.num{font-size:19px}.body{grid-template-columns:minmax(0,1fr);padding:16px}}
+
+/* 舒苑、其他 project、乱在哪里 */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.rules>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.rules h3{font-size:15.5px;margin-bottom:4px}
+.rules p{color:var(--mute);font-size:14.5px;line-height:1.6}
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.fmt article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.fmt h3{font-size:17px}
+.fmt article>p{display:inline-block;margin:8px 0 12px;padding:3px 11px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:600 13px/1.6 var(--display)}
+.fmt li{font-size:14.5px;color:var(--mute)}
+.fixes{overflow:hidden;counter-reset:fx}
+.fix{counter-increment:fx;display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,2fr);gap:4px 20px;padding:18px 22px;border-top:1px solid var(--line);margin-top:-1px}
+.fix::before{content:counter(fx);font:800 20px/1.4 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.fix h3{font-size:16.5px;line-height:1.5}
+.fix p{color:var(--mute);font-size:15px;max-width:46em}
+@media(max-width:720px){.fix{grid-template-columns:30px minmax(0,1fr);padding:16px}.fix p{grid-column:2}}
+/* 会动的部分：进场一格一格出现，之后亮点沿着 1 → 2 → 3 → 4 走一圈，9 秒一次 */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes lit{0%,16%,100%{background:var(--accent-soft);color:var(--accent);transform:none}5%,11%{background:var(--accent);color:var(--on-accent);transform:scale(1.12)}}
+@keyframes litm{0%,16%,100%{background:rgb(255 255 255/.1);color:var(--panel-accent);transform:none}5%,11%{background:var(--panel-accent);color:var(--panel);transform:scale(1.12)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pc) 60%,transparent)}16%,100%{box-shadow:0 0 0 14px transparent}}
+@keyframes glow{0%,16%,100%{border-color:var(--panel-line);background-color:rgb(255 255 255/.06)}4%,10%{border-color:var(--panel-accent);background-color:rgb(255 143 176/.16)}}
+@keyframes dash{to{background-position:12px 0}}
+.flow>li{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.flow>li:nth-child(2){animation-delay:.12s}.flow>li:nth-child(3){animation-delay:.24s}.flow>li:nth-child(4){animation-delay:.36s}.flow>li:nth-child(5){animation-delay:.48s}.flow>li:nth-child(6){animation-delay:.6s}.flow>li:nth-child(7){animation-delay:.72s}
+.step{transition:transform .2s,box-shadow .2s}.step:hover{transform:translateY(-3px)}
+.no{animation:lit 9s infinite}.money .no{animation-name:litm}
+.go{--pc:var(--accent)}.mm .go{--pc:var(--panel-accent)}
+.go b{animation:ping 9s infinite}
+.money .node{animation:glow 9s infinite}
+.flow>li:nth-child(1) .no{animation-delay:1.4s}.flow>li:nth-child(2) b{animation-delay:2.2s}
+.flow>li:nth-child(3) .no{animation-delay:3s}.flow>li:nth-child(4) b{animation-delay:3.8s}
+.flow>li:nth-child(5) .no{animation-delay:4.6s}.flow>li:nth-child(6) b{animation-delay:5.4s}
+.flow>li:nth-child(7) .no{animation-delay:6.2s}
+.mm>:nth-child(1){animation-delay:6.8s}.mm>:nth-child(2) b{animation-delay:7.2s}.mm>:nth-child(3){animation-delay:7.6s}.mm>:nth-child(4) b{animation-delay:8s}
+.fork .node{animation-delay:8.4s}.mm>:nth-child(6) b{animation-delay:8.8s}.mm>:nth-child(7){animation-delay:9.2s}
+
+/* 四步笔记本 */
+.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.pstep{padding:22px;display:grid;gap:12px}
+.pstep .head h3{font:800 20px var(--display)}
+.pstep .head em{margin-left:auto;font:600 13px var(--display);font-style:normal;color:var(--mute)}
+.pi{background:var(--bg);border-radius:12px;font-size:14px;color:var(--mute);line-height:1.55}
+.pi summary,.pi.flat{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:4px 14px;align-items:center;padding:13px 16px}
+.pi summary{cursor:pointer;list-style:none;border-radius:12px}.pi summary::-webkit-details-marker{display:none}
+.pi summary:hover b{color:var(--accent)}.pi .chev{grid-column:3}.pi[open] .chev{transform:rotate(225deg)}
+.pi summary b,.pi.flat b{display:block;font:700 16.5px/1.5 var(--display);color:var(--ink)}
+.pstep.wide{grid-column:1/-1}
+.grp{columns:3 290px;column-gap:10px;padding:2px 12px 4px}
+.grp>div{break-inside:avoid;margin-bottom:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink)}
+.grp h4{margin:0 0 8px;font:700 15px/1.5 var(--display);color:var(--accent)}
+.grp ul,.grp ol{padding-left:1.3em}.grp li{margin-bottom:5px}.grp strong{font-weight:700}
+.grp em{font-style:normal;font-size:12px;color:var(--warn);white-space:nowrap}
+.viz{display:grid;gap:12px;margin-bottom:4px}
+.chat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chat>div{display:grid;gap:8px;align-content:start;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.chat p b,.vs>div b{color:var(--accent);font-weight:700}
+.aim{padding:16px 18px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-size:15.5px}
+.chat.one{grid-template-columns:minmax(0,1fr)}
+.chat em{display:block;font:700 13px var(--display);font-style:normal;color:var(--mute)}
+.chat strong{color:var(--ink)}.chat>div>.vt{margin-top:-8px}
+.chat p{justify-self:start;max-width:94%;padding:10px 14px;border-radius:4px 16px 16px 16px;background:var(--ok-soft);color:var(--ink);font-size:15px}
+@media(max-width:700px){.chat{grid-template-columns:minmax(0,1fr)}}
+.proof{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.proof>div{position:relative;padding:14px 16px 14px 52px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.proof em{position:absolute;left:16px;top:14px;font:800 20px/1.3 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.proof strong{font-size:16px;color:var(--ink)}
+.in2{padding:2px 12px 10px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px}
+.vs>b{font:700 14px var(--display);color:var(--mute);padding:0 14px}
+.vs>div{padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:15.5px}
+.vs>div:nth-child(odd){color:var(--mute);text-decoration:line-through;background:none}
+.vs>div:nth-child(even){background:var(--accent-soft);border-color:transparent;font-weight:500}
+.scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.scene>div{padding:12px 14px;border-radius:12px;background:var(--panel);color:var(--on-panel);font-size:15px}
+.scene em{display:block;font:700 13px var(--display);font-style:normal;color:var(--panel-accent)}
+.in2 .vt:not(:first-child){margin-top:8px}
+@media(max-width:700px){.scene{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vt{font-size:14px;color:var(--mute)}
+.q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.q4 .node{display:block;padding:10px}.q4 .chips{margin-top:8px;gap:4px}.q4 .chip{min-width:30px;padding:0 6px}
+.q4>small{font-size:12.5px;font-weight:700;color:var(--mute);text-align:center}
+.q4.big{grid-template-columns:auto repeat(2,minmax(0,1fr));gap:8px}
+.q4.big>b{font:700 14px var(--display);align-self:center;text-align:center;padding:2px 6px;color:var(--mute)}
+.q4.big>div{padding:18px;border-radius:14px;background:var(--accent-soft);font-size:14px;color:var(--ink)}
+.viz strong{display:block;font:800 18px/1.4 var(--display)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.four>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mute)}.four strong{color:var(--ink)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 24px;padding:20px;border-radius:16px;background:var(--accent-soft)}
+.eq .vt{flex-basis:100%;text-align:center}.eq>b{font:800 26px var(--display);color:var(--accent)}
+.fr>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding:8px 12px}.fr>div+div{border-top:3px solid var(--ink)}
+.fr strong{text-align:center}.fr small{display:block;font:500 14px/1.5 var(--body);color:var(--mute)}
+.fr i{font-style:normal;align-self:center}.fr u{text-decoration:none;color:var(--accent)}
+.mmv>div{background:var(--panel);border-color:var(--panel);color:var(--on-panel-mute);position:relative}.mmv strong{color:var(--on-panel)}
+.mmv svg{width:40px;height:40px;fill:none;stroke:var(--panel-accent);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;display:block;margin-bottom:8px}
+.mmv em{position:absolute;top:14px;right:16px;font:800 16px var(--display);color:var(--panel-accent)}
+@media(max-width:700px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.q4.big>div{padding:12px}.q4.big>b{padding:0;font-size:13px}.viz strong{font-size:16px}.pi summary,.pi.flat{padding:12px}}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header class="band"><div class="in">
-<h1>你有 17 个 skill，只有 2 个会自动被叫出来</h1>
-<p>另外 8 个靠 CLAUDE.md 的表格指路，还有 7 个完全没有登记，所以会觉得乱。下面照做片的顺序排好，每个都有号码，你可以直接讲「改第 5 个」。</p>
-<div class="map" id="map"></div>
+<header class="band hero"><div class="in">
+<p class="eyebrow">marketing-mastermind</p>
+<h1>先找到问题，<span>最后才讲钱</span></h1>
+<p>Marketing 的四步。每一步里的号码是现在用得到的 skill，点了会跳过去。</p>
+<ol class="flow" id="flow">
+<li class="step card"><div class="head"><span class="no">01</span><h2>问题</h2></div><p class="d">先找出客人为什么要选择我们。</p><div class="nodes"><div class="node"><div><b>适合谁</b>我们的客户群是谁</div></div><div class="node"><div><b>大多数人要吗</b>符不符合外面的需求</div></div><div class="node"><div><b>为什么要买</b>为什么选择我们</div></div><div class="node"><div><b>为什么不付钱</b>卡在哪一个原因</div></div></div><p class="foot">接近的 skill <a class="chip" href="#s1">1</a><a class="chip" href="#s35">35</a></p></li>
+<li class="arr" aria-hidden="true">配上解法<i class="go"><b></b></i></li>
+<li class="step card"><div class="head"><span class="no">02</span><h2>Solution</h2></div><p class="d">三种把人带进来的方式。</p><div class="nodes"><div class="node"><div><b>做广告</b>花钱把人带进来</div><span class="chips"><a class="chip" href="#s8">8</a><a class="chip" href="#s10">10</a></span></div><div class="node"><div><b>Lead magnet</b>先送东西，换信任和名单</div><span class="chips"><a class="chip" href="#s6">6</a><a class="chip" href="#s9">9</a><a class="chip" href="#s31">31</a></span></div><div class="node"><div><b>自然流量</b>不花广告费的内容</div><span class="chips"><a class="chip" href="#s12">12</a><a class="chip" href="#s14">14</a><a class="chip" href="#s34">34</a></span></div></div><p class="foot">三个都会变成 leads</p></li>
+<li class="arr" aria-hidden="true">拿去找人<i class="go"><b></b></i></li>
+<li class="step card"><div class="head"><span class="no">03</span><h2>Leads</h2></div><p class="d">自己找，四种方法。</p><div class="q4"><small>Warm 认识你</small><small>Cold 不认识你</small><div class="node"><b>1 对 1</b>Email、call、WhatsApp<span class="chips"><a class="chip" href="#s16">16</a><a class="chip" href="#s17">17</a></span></div><div class="node"><b>1 对 1</b>一个一个联络陌生人</div><div class="node"><b>发内容</b>1 对多，养信任<span class="chips"><a class="chip" href="#s12">12</a><a class="chip" href="#s14">14</a><a class="chip" href="#s34">34</a></span></div><div class="node"><b>Paid ads</b>1 对多，花钱找人<span class="chips"><a class="chip" href="#s8">8</a><a class="chip" href="#s10">10</a></span></div></div><p class="foot">接名单 <a class="chip" href="#s6">6</a><a class="chip" href="#s9">9</a><a class="chip" href="#s31">31</a></p></li>
+<li class="arr" aria-hidden="true">讲 offer<i class="go"><b></b></i></li>
+<li class="step card money"><div class="head"><span class="no">04</span><h2>Money model</h2></div><p class="d">吸引他买第一次，再让他买更多、一直买。</p>
+<div class="mm"><div class="node"><b>Offer（Value stack）</b>先做到很值得买</div><i class="go"><b></b></i><div class="node"><b>Attraction</b>吸引他第一次买</div><i class="go"><b></b></i>
+<div class="fork"><span>买了</span><div class="node"><b>Upsell</b>再卖更高一级的</div><span>没买</span><div class="node"><b>Downsell</b>换付法或内容</div></div>
+<i class="go"><b></b></i><div class="node"><b>Continuity</b>每个月或每年继续付</div></div>
+<p class="foot">还没有专门的 skill。最接近的是 VIP 升级页 <a class="chip" href="#s9">9</a><a class="chip" href="#s31">31</a></p></li>
+</ol>
 </div></header>
-<nav aria-label="页内"><div><a href="#skills">全部 skill</a><a href="#suyen">舒苑的要求</a><a href="#others">其他 project</a><a href="#mess">乱在哪里</a></div></nav>
+<nav aria-label="页内"><div class="in"><a href="#notes">四步笔记本</a><a href="#skills">Skill section</a><a href="#others">其他 project</a><a href="#mess">乱在哪里</a><a href="#suyen">舒苑</a></div></nav>
 <main>
+<section class="band" id="notes"><div class="in">
+<h2>四步笔记本</h2>
+<div class="tools" style="margin-top:16px"><button id="pall" type="button">全部打开</button></div>
+<div class="play" id="play"></div>
+</div></section>
 <section class="band" id="skills"><div class="in">
-<h2>全部 skill</h2>
-<p class="lead">点开看它做什么、你定过的要求、现在有什么问题。内容取自各个 SKILL.md；我只读了文件和核对了档案，没有真的跑过任何一个。</p>
-<div class="tools"><input id="q" type="search" placeholder="搜：封面、WhatsApp、Seedance…" aria-label="搜索 skill"><span id="fs" class="tools" style="margin:0"></span><button id="all" type="button">全部打开</button></div>
-<p id="count" aria-live="polite"></p><div id="list"></div>
+<h2>Skill section</h2>
+<p class="lead">这里全部是通用的，任何 project 都能用。舒苑专用的在最底下的舒苑那一区。</p>
+<div class="map" id="map"></div>
+<h3 class="sub">点开看详情</h3>
+<div class="tools"><input id="q" type="search" placeholder="搜：封面、WhatsApp、Seedance…" aria-label="搜索 skill"><button id="all" type="button">全部打开</button></div>
+<div id="fs" class="tools"></div>
+<p id="count" aria-live="polite"></p><div id="list" class="list card"></div>
 </div></section>
-
-<section class="band soft" id="suyen"><div class="in">
-<h2>舒苑 project 的要求</h2>
-<p class="lead">林舒苑 · 奇门遁甲战略导师。目标是让人报名免费 3 天的 2027 奇门战略大会。主手册是 HANDOFF.md，冲突时以你在对话里的最新指示为准。</p>
-<div class="rules" id="rules"></div>
-<h3 class="sub">每一种片的规格</h3><div class="fmt" id="fmt"></div>
-<h3 class="sub">已经做出来的东西</h3>
-<div class="rules" id="made" style="margin:0"></div>
-</div></section>
-
 <section class="band" id="others"><div class="in">
 <h2>其他 project</h2>
-<div class="fmt" style="margin-top:18px">
+<div class="fmt" style="margin-top:22px">
 <article><h3>遁甲龟丞相</h3><p>AI 写实短剧系列</p><ul><li>主角是年轻男子，古代官帽加深青官袍，用奇门时辰替人看人生大事，一集一件事。</li><li>第 1 集「相亲」、第 2 集「巳时」、第 3 集「腾蛇」都有 studio 画布。</li><li>用第 3 个（反推爆款）和第 7 个（角色卡）来做。</li><li>还没填：卖什么、CTA、素材 Drive、龟丞相的声音。</li></ul></article>
 <article><h3>aigoal</h3><p>只有 INDEX.md 里的一行</p><ul><li>没有资料夹，也没有 EXPERTS.md。</li><li>卖什么写着「待确认」，素材 Drive 写着「待填」。</li></ul></article>
 </div></div></section>
-
-<section class="band soft" id="mess"><div class="in">
+<section class="band" id="mess"><div class="in">
 <h2>乱在哪里</h2>
-<p class="lead">照影响大小排。这些我都还没有改，等你决定。</p>
-<div id="fixes"></div>
+<p class="lead">照影响大小排，还没有改。</p>
+<div id="fixes" class="fixes card"></div>
+</div></section>
+<section class="band" id="suyen"><div class="in">
+<h2>舒苑 project</h2>
+<p class="lead">林舒苑 · 奇门遁甲战略导师。目标是让人报名免费 3 天的 2027 奇门战略大会。主手册是 HANDOFF.md，冲突时以你在对话里的最新指示为准。</p>
+<h3 class="sub" style="margin-top:0">已经做出来的东西</h3>
+<div class="rules" id="made"></div>
+<h3 class="sub">Money model</h3>
+<div class="rules"><div><h3>Attraction</h3><p>免费 3 天的 2027 奇门战略大会。</p></div><div><h3>Upsell：VIP 升级</h3><p>报名后马上卖，RM97，加 SST 是 RM104.76。页面写原价 RM3,005，有 7 样特权，例如完整回放、精华笔记、365 天行运通胜。</p></div></div>
+<h3 class="sub">舒苑专用的 skill</h3>
+<div class="list card" id="sylist"></div>
+<h3 class="sub">要求</h3>
+<div class="rules" id="rules"></div>
+<h3 class="sub">每一种片的规格</h3><div class="fmt" id="fmt"></div>
 </div></section>
 </main>
 <script>
 {
-const G='project/general-skills/',Y='project/suyen2027conference/skills/',C='.claude/skills/';
-const stages=['找题材、定方法','写文案、做名单','人物和 AI 画面','剪片、出片','发布、跟进'];
+const G='skills/',Y='project/suyen2027conference/skills/';
+const stages=['找题材、定方法','写文案、做名单','人物和 AI 画面','剪片、出片','发布、跟进','AI IP 剧组'];
 // n 名字, id, s 阶段, k 归属, st 状态, d 一句话, r 要求, o 交什么, w 说什么会用到, b 问题
 const S=[
-{n:'找爆款',id:'find-viral',p:G,s:0,k:'g',st:'lost',d:'找出你这一行最近真的在跑的影片和广告，用「倍数」排名。',
+{n:'找爆款',id:'find-viral',p:G,s:0,k:'g',d:'找出你这一行最近真的在跑的影片和广告，用「倍数」排名。',
 r:['倍数 = 这条的数据 ÷ 这个账号平常的中位数。3 倍以上才值得拆。','40 条、6 个账号以上才叫证据，12 条只算印象。','前 3 条一定要真的看片，看不到的数字写「待核对」。','只看和记：不下载、不发帖、不点赞、不关注。'],
 o:'一张爆款表、一段白话发现、3 个你可以马上拍的版本。',w:'找爆款、找对标、同行在投什么广告、这周拍什么',b:[]},
-{n:'卖货影片方法',id:'selling-video-craft',p:G,s:0,k:'g',st:'listed',d:'效果型影片怎么想：前、中、后三段，有效画面，多版本赛马。',
+{n:'卖货影片方法',id:'selling-video-craft',p:G,s:0,k:'g',d:'效果型影片怎么想：前、中、后三段，有效画面，多版本赛马。',
 r:['前 3 秒抓停留；中段占一半以上，讲使用加效果；后段只叫人做一个动作。','每个镜头要一眼看懂、看得见结果、刺激冲动，三样都没有就删。','先拍结果，再拍使用，最后讲理由。','至少剪 3 个不同画面的版本去赛马，才下结论。'],
 o:'影片结构和自检清单。',w:'任何新片子要定结构、镜头、节奏',b:['还写着内容片片尾用「9 秒真声 CTA」，这个 11-14 已经停用。']},
-{n:'反推爆款',id:'video-reverse',p:G,s:0,k:'g',st:'lost',d:'给一条参考片，逐镜头拆开，换成你的人物和产品，写成 Seedance 提示词。',
+{n:'反推爆款',id:'video-reverse',p:G,s:0,k:'g',d:'给一条参考片，逐镜头拆开，换成你的人物和产品，写成 Seedance 提示词。',
 r:['每张镜头条都要打开看，看不清就写「看不清」。','先忠实看懂，再替换；借结构，不搬别人的脸、品牌、台词。','一段 4–15 秒，提示词最多 1900 字符，同一个人的外形一字不差。','画面里不出字，字全部放后制。','只搭画布，不按 Run。出片后先检查再粗剪。'],
-o:'反推结果.md（镜头表、分段提示词、素材清单、后制清单）、studio 画布、粗剪。',w:'反推、做同款、复刻这条、视频转提示词',b:['是最大的通用 skill（15 个档案），第 7、8 个都要用它的画布脚本，但 CLAUDE.md 没有写。']},
-{n:'AI 提示词公式',id:'ai-prompt-formula',p:G,s:0,k:'g',st:'listed',d:'写任何给 AI 的指令：六要素，加七大专家叠加。',
+o:'反推结果.md（镜头表、分段提示词、素材清单、后制清单）、studio 画布、粗剪。',w:'反推、做同款、复刻这条、视频转提示词',b:[]},
+{n:'AI 提示词公式',id:'ai-prompt-formula',p:G,s:0,k:'g',d:'写任何给 AI 的指令：六要素，加七大专家叠加。',
 r:['六要素：身份、场景、对象、需求、要求、格式。','专家叠 2–4 个就够，最重要的排第一。','每个 project 固定一组专家，写进 EXPERTS.md，不要换来换去。','写稿一组人，审 bug 永远换另一组人。'],
 o:'可以直接贴的提示词。',w:'口播、分镜、AI 图片或影片、复刻爆款',b:['跟第 3 个都讲「复刻爆款」和 Seedance 写法，哪个为准没有写。']},
-{n:'钩子',id:'hook',p:Y,s:1,k:'g',st:'lost',d:'写开头 3 秒，再写成 60 秒口播稿或 3 个钩子的广告测试。',
+{n:'钩子',id:'hook',p:G,s:1,k:'g',d:'写开头 3 秒，再写成 60 秒口播稿或 3 个钩子的广告测试。',
 r:['一个钩子 = 8 个按钮之一 + 一个真的细节。','一次出 10 条，至少跨 5 个按钮；开口 15 字内最好，最长 20 字。','没有细节就先问，不编数字、见证、客人的话。','广告：同一段正文配 3 个不同按钮的钩子，看 3 秒播放率。'],
-o:'10 条钩子（开口、大字、画面）加口播稿或广告测试表。',w:'钩子、前 3 秒、口播稿、广告开头',b:['任何行业都能用，却放在舒苑的资料夹里。','后面要接的 aigoal-social 不在 repo。']},
-{n:'Lead magnet',id:'lead-magnet',p:Y,s:1,k:'g',st:'lost',d:'想出一份免费资料来换客人的 WhatsApp，当场做成 PDF 和封面。',
-r:['只答客人下决定前卡住的那一个问题，5 分钟看得完。','先出 3 个不同形式的提案，等你选。','封面加 2–5 页，最后一页只叫他做一件事。','数字、价钱、法规只能问，不能编。','小红书要另出一份没有联络方式的版本。'],
-o:'PDF、封面图、落地页资料.md。',w:'免费资料、送什么换名单、电子书、清单',b:['任何行业都能用，却放在舒苑的资料夹里。','做完要交给 aigoal-landing，这个 skill 不在 repo；repo 里只有舒苑专用的第 9 个。']},
-{n:'角色卡',id:'character-sheet',p:G,s:2,k:'g',st:'lost',d:'每个人物一张三格图，锁住脸和衣服，出片时不走样。',
+o:'10 条钩子（开口、大字、画面）加口播稿或广告测试表。',w:'钩子、前 3 秒、口播稿、广告开头',b:[]},
+{n:'Lead magnet',id:'lead-magnet',p:G,s:1,k:'g',d:'想出一份免费资料来换客人的 WhatsApp，当场做成 PDF 和封面。',
+r:['先看信任：已经信任的直接给 call offer，还不信任的才做 lead magnet。','三个切入点：Pain point、Free trial、第一步免费。给 core 的干货，卖 implementation。','CTA 只叫他做一件事，再给一个现在就做的理由。','只答客人下决定前卡住的那一个问题，5 分钟看得完。','先出 3 个不同形式的提案，等你选。','封面加 2–5 页，最后一页只叫他做一件事。','数字、价钱、法规只能问，不能编。','小红书要另出一份没有联络方式的版本。'],
+o:'PDF、封面图、落地页资料.md。',w:'免费资料、送什么换名单、电子书、清单',b:[]},
+{n:'角色卡',id:'character-sheet',p:G,s:2,k:'g',d:'每个人物一张三格图，锁住脸和衣服，出片时不走样。',
 r:['16:9 灰底三格：脸部特写、正面全身（头抹掉）、背面全身。','真人一定要本人的照片，不拿名人或别人的照片做。','写清楚是马来西亚华人，不写「没有戴眼镜」这种否定句。','不写 4K、8K、masterpiece。','只搭画布，先跑主角那一张。'],
-o:'角色卡.md 和 studio 画布。',w:'角色卡、定妆照、人物设定图',b:['搭画布靠第 3 个的脚本，两个要放在一起。']},
-{n:'泰式搞笑广告',id:'thai-ad',p:G,s:2,k:'g',st:'lost',d:'从一个卖点倒推，写出约 30 秒的反转搞笑广告。',
+o:'角色卡.md 和 studio 画布。',w:'角色卡、定妆照、人物设定图',b:[]},
+{n:'泰式搞笑广告',id:'thai-ad',p:G,s:2,k:'g',d:'从一个卖点倒推，写出约 30 秒的反转搞笑广告。',
 r:['先给 3 条不同路线，至少问 4 次「为什么」才倒推到开场。','前 15 秒猜不到卖什么，全片 3–5 句台词，最后一个证明画面。','两段各 15 秒，品牌名和价钱放后制。','危险动作要加「剧情夸张，请勿模仿」。','只搭画布，不按 Run。'],
 o:'6 拍剧本、分镜.md、studio 画布、后制清单。',w:'泰国广告、搞笑广告、反转广告',b:[]},
-{n:'舒苑落地页',id:'suyen-landing',p:Y,s:1,k:'s',st:'listed',d:'免费领取页和 webinar 报名页，照你的 Canva 文案和 suyen2027 的排版。',
+{n:'舒苑落地页',id:'suyen-landing',p:Y,s:1,k:'s',d:'免费领取页和 webinar 报名页，照你的 Canva 文案和 suyen2027 的排版。',
 r:['两种：lead-magnet 两页（填资料、领取成功）；webinar 三页（报名、VIP、成功）。','首屏只放 4 样加 1 个按钮，全页按钮同一句。','CSS 不要动，颜色只用玫红、米黄、深酒红、米白。','先出手机首屏截图，你点头才做完整页。','原价、见证、数字只用真的。'],
-o:'HTML 页面，放进 app.aigoal.ai。',w:'落地页、报名页、领取页、thank you 页',b:['webinar 只有空白模板，没有填好的范例。']},
-{n:'舒苑剧情广告',id:'suyen-drama-ad',p:Y,s:3,k:'s',st:'listed',d:'AI 戏剧开头，接老师讲痛点，再接报名 CTA。',
+o:'HTML 页面，放进 app.aigoal.ai。',w:'落地页、报名页、领取页、thank you 页',b:['第 31 个是同一套的通用版，以后改排版要改两边。','webinar 只有空白模板，没有填好的范例。']},
+{n:'舒苑剧情广告',id:'suyen-drama-ad',p:Y,s:3,k:'s',d:'AI 戏剧开头，接老师讲痛点，再接报名 CTA。',
 r:['一集一个情绪，一定有反转，最后落在「钱留不住」，不演穷。','头 3 秒要有台词、画面、动作三样钩子。','戏里不出现大会和老师。','老师段的大字放人后面，讲到才出现；字幕一句一排。','你讲「跑《XX》」才可以跑，跑之前先讲大约几点。','不加免责小字。'],
-o:'一支 50–60 秒的直版广告。',w:'剧情广告、戏剧开头、短剧 hook',b:['写的是直版 9:16、50–60 秒；12-15 的提案已经改成 1:1、55 秒内、有上下 banner，skill 没有更新。','它叫你跑的 build_canvas.py、studio_run.py、角色卡.md、drama.tsx、dq.mjs 都不在 repo。','写剧本要用的 drama skill 也不在。','有 3 处写死了另一台电脑的路径。']},
-{n:'奇门解盘 1 对 1',id:'qimen-jiepan-1on1',p:Y,s:3,k:'s',st:'listed',d:'老师、客人、iPad 三支素材剪成上下两格访谈片，一次出 4 个版本。',
+o:'一支 50–60 秒的直版广告。',w:'剧情广告、戏剧开头、短剧 hook',b:['写的是直版 9:16、50–60 秒；12-15 的提案已经改成 1:1、55 秒内、有上下 banner，skill 没有更新。','它叫你跑的 build_canvas.py、studio_run.py、角色卡.md、drama.tsx、dq.mjs 都不在 repo。','有 3 处写死了另一台电脑的路径。']},
+{n:'奇门解盘 1 对 1',id:'qimen-jiepan-1on1',p:Y,s:3,k:'s',d:'老师、客人、iPad 三支素材剪成上下两格访谈片，一次出 4 个版本。',
 r:['4 支：原版、AI 换人版、两支各自的马赛克版。','约 1 分 40 秒；先放高潮，再倒回开头。','iPad 画面定格，不推近、不跟着笔走。','客人声音一定压低；换上去的脸必须是不存在的人。','标题之后有 1 秒声明卡；片尾用第 13 个，不放 BGM。'],
 o:'4 支 1080×1920 成片。',w:'奇门解盘、个案解盘、客人换脸、打马赛克',b:['是最长的一份，而且把一支片的秒数和通用做法混在一起，换个案时难用。','程式要先手动搬进 remotion/src/suyenq/，现在那里是空的。','有 3 处写死了另一台电脑的路径。']},
-{n:'舒苑竖版内容片',id:'suyen-content-rose',p:Y,s:3,k:'s',st:'listed',d:'玫红模板：竖拍访问剪成 1 分钟内的内容片。',
+{n:'舒苑竖版内容片',id:'suyen-content-rose',p:Y,s:3,k:'s',d:'玫红模板：竖拍访问剪成 1 分钟内的内容片。',
 r:['60 秒内，删停顿后加速 1.15 倍。','3 秒钩子，之后每 5–8 秒换一个效果，全片只有 1 个 B-roll。','字不盖脸，不用圆框或瞄准框；字幕白色 76px，没有描边。','片尾不接粉红 CTA 卡，改成最后 3.2 秒人后面浮出「正能量」。','先出分镜图，你点头才渲染；成品放 iCloud。'],
-o:'高画质竖版成片，加首页海报和下 banner。',w:'内容片、竖版、reels、玫红模板',b:['片尾 CTA 前面讲停用，后面的出片指令又把 CTA 卡接回去。','全域安装的捷径指向一个已经不存在的资料夹，所以叫不出来。','铁律的编号有重复，也有跳号。']},
-{n:'舒苑片尾 CTA',id:'suyen-cta',p:Y,s:3,k:'s',st:'listed',d:'9.3 秒独立片尾：她的真声，叫人留言「正能量」。',
+o:'高画质竖版成片，加首页海报和下 banner。',w:'内容片、竖版、reels、玫红模板',b:['片尾 CTA 前面讲停用，后面的出片指令又把 CTA 卡接回去。','铁律的编号有重复，也有跳号。']},
+{n:'舒苑片尾 CTA',id:'suyen-cta',p:Y,s:3,k:'s',d:'9.3 秒独立片尾：她的真声，叫人留言「正能量」。',
 r:['只用她本人的声音，不用 AI 克隆。','不要 BGM，前面的配乐要先收掉。','不提 Allianz，现场卡不能出现那个男生。','中间只放一张卡，4 段轮播。'],
 o:'一支 9.3 秒的 CTA，或接在整支片后面。',w:'片尾、CTA、留言正能量',b:['内容片已经不用整屏 CTA，现在只有第 11 个明确在用。要不要合并进去，由你决定。']},
-{n:'奇门充电每日 Reels',id:'qimen-chongdian',p:C,s:3,k:'s',st:'auto',d:'每天一集：做片、写文案、用 aigoal 排程，一条龙。文案已经写到第 16 天。',
+{n:'奇门充电每日 Reels',id:'qimen-chongdian',p:Y,s:3,k:'s',d:'每天一集：做片、写文案、用 aigoal 排程，一条龙。文案已经写到第 16 天。',
 r:['三关：试版图、文案、排程，每关你点头才往下。','版面固定：第 1 帧是封面，之后上 banner、原片、下 banner。只换「第N天」标题。','标题和英文照片头封面抄，不自己改。','文案先打痛点，不用长破折号，不署名，标签只用 4 个。','早上 9 点发：FB、IG、Email、WhatsApp community。'],
 o:'成片、三种文案、排好的 4 个渠道。',w:'奇门充电、第N天、每日充电影片',b:[]},
-{n:'学员见证',id:'suyen-testimonial',p:C,s:3,k:'s',st:'auto',d:'横版见证片变成 60 秒内的 1:1 成片，加文案和排程。',
+{n:'学员见证',id:'suyen-testimonial',p:Y,s:3,k:'s',d:'横版见证片变成 60 秒内的 1:1 成片，加文案和排程。',
 r:['最长 59.5 秒，超过就从片尾剪，学员讲的话不剪。','上 banner 只有两行：「学员见证」加一句学员原话。','只用学员在影片里讲过的话。','WhatsApp 封面以学员为主角，不改五官、不换脸。','IG 发 Reel，FB 发一般影片。'],
 o:'1:1 成片、三种文案、WhatsApp 封面、排程。',w:'学员见证、testimonial、见证文案',b:['出片要用 ~/Downloads/marketing-v2 里的 banner 底图，这台电脑没有那个资料夹，现在渲染会失败。']},
-{n:'AIGOAL WhatsApp',id:'aigoal-whatsapp',p:Y,s:4,k:'g',st:'lost',d:'三种讯息：活动预热 7 条、webinar 提醒、领资料后的跟进。',
+{n:'AIGOAL WhatsApp',id:'aigoal-whatsapp',p:G,s:4,k:'g',d:'三种讯息：活动预热 7 条、webinar 提醒、领资料后的跟进。',
 r:['先分清楚 A 预热、B 报名后提醒、C 领取后。','一句一行，每条只叫他做一件事。','不报价钱、不硬卖、不编故事和案例。','先交 1–2 条看口气，再写完全部。','写进系统之前，每一步先讲给你听。'],
-o:'每条一个 txt、配图、发送时间表。',w:'WhatsApp template、群发、webinar 提醒',b:['跟第 17 个的预热 7 条几乎一样，同一套公式存了两份。','任何行业都能用，却放在舒苑的资料夹里。']},
-{n:'舒苑 WhatsApp',id:'suyen-whatsapp',p:Y,s:4,k:'s',st:'listed',d:'舒苑活动前 8 天的 7 条预热讯息。',
+o:'每条一个 txt、配图、发送时间表。',w:'WhatsApp template、群发、webinar 提醒',b:['跟第 17 个的预热 7 条几乎一样，同一套公式存了两份。']},
+{n:'舒苑 WhatsApp',id:'suyen-whatsapp',p:Y,s:4,k:'s',d:'舒苑活动前 8 天的 7 条预热讯息。',
 r:['前 2 条不提活动，第 3 条才公布。','每条 150–350 字，回覆关键字不重复。','老师故事和学员案例只用真的，没有就写【待补】。','不保证结果，不拿命运吓人。','署名「林舒苑 Master Suyen」。'],
-o:'01–07.txt 加 README。',w:'预热讯息、webinar 提醒、broadcast',b:['可以缩成第 16 个的「舒苑版设定」，只留名字、署名和禁忌。']}
+o:'01–07.txt 加 README。',w:'预热讯息、webinar 提醒、broadcast',b:['可以缩成第 16 个的「舒苑版设定」，只留名字、署名和禁忌。']},
+{n:'0 制片',id:'ip-0-producer',p:G,s:5,k:'g',d:'AI IP 剧组的总入口：看你做到哪里，告诉你下一步找谁。',
+r:['一次只讲一步，每次回答不超过六行，不用术语。','靠 7 个资料夹（定位、角色、剧本、分镜、出片、声音、成片）看进度。','第一次做走快线：先做角色卡和一支 15 秒的片。'],o:'下一步该做什么，加一句可以照抄的话。',w:'下一步做什么、我卡住了、我要做我的 AI IP',b:[]},
+{n:'1 编剧',id:'ip-1-writer',p:G,s:5,k:'g',d:'先定一句话定位，再写逐句剧本。',
+r:['定位只问三题：卖什么、谁买、看完要他做什么。','前 3 秒要有台词、画面、声音三样钩子，第一格看到人脸。','产品到七成才出现。','照片种转去第 5、8、29、30 或 3 个的写法。'],o:'一句话定位、逐句剧本、白话讲一次。',w:'编剧、帮我想一支片、写剧本',b:[]},
+{n:'2 选角造型',id:'ip-2-casting',p:G,s:5,k:'g',d:'把人物和道具先做成图，出片才不会每段不一样。',
+r:['用本人照片要原图：正面、侧面、微笑露齿。','写五官，不写气质；几个角色要一眼分得开。','会变样子或一直出现的道具，先做图。','错要在图上抓，图比影片便宜很多。'],o:'角色卡、道具图。',w:'选角、定妆、道具图、脸每段不一样',b:[]},
+{n:'3 导演',id:'ip-3-director',p:G,s:5,k:'g',d:'把剧本变成一段一段可以拍的分镜。',
+r:['一段只做一件事，大动作自己占一拍。','对白戏整场一段，大约 30 秒，不要一句切一段。','情绪写成眼睛和呼吸的变化，不写「难过」「生气」。','影片里不写字。'],o:'分镜表、白话一次、每段提示词。',w:'导演、写分镜、表情不对、演得太假',b:[]},
+{n:'4 灯光',id:'ip-4-lighting',p:G,s:5,k:'g',d:'先给场景打光做成图，画面才像电影。',
+r:['要有一两成暗的地方，脸是最亮的。','同一场戏接同一张打光图、写同一个光的方向。','不写胶片颗粒、光环。','暗调电影风要你选了才用。'],o:'打光图、每段的灯光那一行。',w:'打光、没有电影感、画面太平',b:[]},
+{n:'5 摄影',id:'ip-5-camera',p:G,s:5,k:'g',d:'搭 studio 画布，一段一段出片，省点数。',
+r:['你叫跑才跑，跑之前讲跑哪几格、多少点、等多久。','一次只跑一段，高风险的先跑 4 秒。','同一段错两次就回去改图，不跑第三次。','型号和分辨率照你定的，不自己换。'],o:'studio 画布、每段影片。',w:'搭画布、出片、片出来不对、很浪费点数',b:['它可以替你按 Run，CLAUDE.md 写的是绝不按 Run。要定一条统一的规矩。']},
+{n:'6 配音',id:'ip-6-voice',p:G,s:5,k:'g',d:'角色的声音和旁白，处理念错字、两个人声音对调。',
+r:['录一段约 14 秒的干净语音做样本。','一段只接一把声音。','品牌名写成会念的样子，例如 Kaw，不写 KAW。'],o:'声音样本、配音稿、旁白。',w:'配音、旁白、念错字、声音调换了',b:['价钱它写「一千两百九十九令吉」，第 32 个却说不要用「令吉」。']},
+{n:'7 配乐',id:'ip-7-music',p:G,s:5,k:'g',d:'决定哪里放音效、哪里放音乐、哪里安静。',
+r:['出片时一律写「没有配乐」，音乐后制一次铺。','音乐用连续的一段，重拍对在换镜头上。','系列用固定片头曲，5–8 秒。'],o:'声音表、音乐档。',w:'配乐、音效、片头曲、BGM',b:[]},
+{n:'8 剪辑',id:'ip-8-editor',p:G,s:5,k:'g',d:'把一段一段影片接成一支。',
+r:['照格下刀，不照秒。','默认直接出成片，你讲要自己改才给剪映草稿。','最好笑、最重的放最后，前面留一点停顿。'],o:'成片，每一版另存。',w:'接起来、粗剪、接得不顺、声音对不上',b:['真正的做法在第 33 个，这个只加规矩，两个要放在一起。']},
+{n:'9 后期',id:'ip-9-post',p:G,s:5,k:'g',d:'字幕、字卡、封面、文案，再发片。',
+r:['一屏 8–12 个字，字全部后制加。','封面一张脸加不超过 8 个字。','文案第一行是钩子，最后只叫他做一件事。','你点头才排程。'],o:'带字幕的成片、封面、文案。',w:'上字幕、做封面、写 caption、发片',b:[]},
+{n:'安装检查',id:'ip-check',p:G,s:5,k:'g',d:'上课前检查学员的电脑装好了没有。',
+r:['自己去查，不问学员有没有装。','一次只教补一样，不贴英文报错。','同一样试两次不行，留给老师。','钥匙只讲有或没有，不印出来。'],o:'一张打勾清单和下一步。',w:'装好了吗、用不了、课前检查',b:['在这个 repo 里现在 24 个帮手都找得到。学员的电脑没有这个 repo，要另外装。']},
+{n:'剧情剧本',id:'drama',p:G,s:1,k:'g',d:'写剧情广告和连续剧的剧本，也帮你改不好笑的剧本。',
+r:['先出 3 个点子，每个过「换产品测试」和「为什么链」。','短梗 20–30 秒；大片 90–135 秒，反转两次；系列 8–10 集。','产品是整个故事的答案，不讲破笑话。','台词是大马人嘴巴讲的，写完跑时长检查。','不碰种族、宗教、王室。'],o:'点子、逐句剧本、白话一次、可以删的句子。',w:'剧情、短剧、连续剧、剧本不好笑、加个反转',b:[]},
+{n:'向导科普',id:'guide-explainer',p:G,s:1,k:'g',d:'写外星人那种一问一答的科普片，可以带货。',
+r:['观众不买也要学到一样东西，产品只是答案之一。','数字没有出处就留空，不估。','不讲疗效，不点名别家牌子。','人至少顶嘴 4 次，由人自己问出「那我该怎么办」。'],o:'3 个点子、逐句剧本、交接清单。',w:'外星人科普、AI 科普、科普带货',b:['60–90 秒短版和马来西亚市场都还没有实测数据，文件里自己有写明。']},
+{n:'AIGOAL 落地页',id:'aigoal-landing',p:G,s:1,k:'g',d:'任何品牌都能用的领取页和 webinar 报名页。',
+r:['先问品牌和一个主色，之后照用。','只改字、图片和品牌色，其他 CSS 不动。','先出手机首屏截图，点头才做完整页。','没有真的原价和见证就不写。'],o:'lead magnet 两页，或 webinar 三页。',w:'落地页、领取页、报名页',b:['跟第 9 个是同一套，只差品牌。两个讲的触发词也一样，可能叫错。']},
+{n:'AIGOAL Studio',id:'aigoal-studio',p:G,s:2,k:'g',d:'操作 studio 画布的总手册：拿指南、搭、检查、跑。',
+r:['每次开工重新拿最新指南，不凭记忆。','广告一定用 ad-engine 模板。','每句台词先过读音校对。','你叫跑才跑；影片一次最多 3 支。','不清掉已经付钱生成的结果。'],o:'检查过的画布链接、要补的素材、大概点数。',w:'做影片、画布、Seedance、GPT Image',b:['可以替你按 Run，跟 CLAUDE.md 打架。','钥匙可以贴在对话里；第 3、7、8 个却说不要贴。']},
+{n:'短剧剪辑',id:'drama-edit',p:G,s:3,k:'g',d:'把 AI 片段逐格剪成一集，可以出剪映草稿。',
+r:['下刀用格，不用秒；每个接点都要看过。','接完一定量声音有没有对上画面。','对话戏不放音乐，重拍对在最大的换镜头上。','蒙太奇最强的放最后；主角登场要三个机位。','没看过、听不到的要老实讲。'],o:'成片、每段用了第几格的表、剪映草稿（要才给）。',w:'粗剪、重剪、有怪画面闪一下、合成一集',b:[]},
+{n:'AIGOAL 排程发片',id:'aigoal-social',p:G,s:4,k:'g',d:'排程到 FB、IG、TikTok，设定留言自动私讯。',
+r:['你没看过排程和文案、没说 OK，就不送。','钥匙整段贴一次，大约 1 小时过期，不写进 repo。','TikTok 一定要写明才会发。','自动私讯每小时最多 20 个。'],o:'排好的帖、留言关键字设定。',w:'排程、发片、留言自动私讯',b:['第 14、15 个各自还有一份排程脚本，同一件事现在有 3 份。']},
+{n:'看数据',id:'read-data',p:G,s:4,k:'g',d:'看你贴的数字，讲哪支有用、哪支该停、下一支拍什么。',
+r:['少过 6 支片讲不出规律，要讲明。','自然流看倍数和分享，不看观看数。','一次只讲最大的那一个问题。','只给建议，开关广告由你自己做。'],o:'最有用的一支、最弱的一环、下一步三样。',w:'帮我看数据、这支广告要不要停',b:[]}
 ];
-const stN={auto:'会自动叫',listed:'靠 CLAUDE.md',lost:'没有登记'};
+// 要修的：号码 → 一看就懂的原因
+const FX={2:'内容旧了',4:'跟第 3 个重叠',9:'跟第 31 个重叠',10:'缺档案',11:'缺档案',12:'规矩打架',13:'很少用到',15:'缺档案',16:'跟第 17 个重叠',17:'跟第 16 个重叠',23:'规矩打架',24:'规矩打架',31:'跟第 9 个重叠',32:'规矩打架',34:'同一个脚本有 3 份'};
 const $=i=>document.getElementById(i);
-$('map').innerHTML=stages.map((t,i)=>`<section><h3>${t}</h3>${S.map((x,j)=>x.s===i?`<a href="#s${j+1}"><b>${j+1}</b><span>${x.n}</span></a>`:'').join('')}</section>`).join('');
 const ul=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
-$('list').innerHTML=S.map((x,i)=>`<details class="sk" id="s${i+1}"${i===0?' open':''}><summary><span class="num">${i+1}</span><div><strong>${x.n}</strong><p>${x.d}</p></div><span class="st ${x.st}">${stN[x.st]}</span></summary><div class="body"><div><h3>你的要求</h3>${ul(x.r)}</div><div><h3>交出来的东西</h3><p>${x.o}</p><h3>讲什么会用到</h3><p>${x.w}</p><h3>档案</h3><code>${x.p}${x.id}/SKILL.md</code>${x.b.length?`<div class="bad"><h3>现在的问题</h3>${ul(x.b)}</div>`:''}</div></div></details>`).join('');
-const F=[['all','全部'],['g','通用'],['s','舒苑专用'],['lost','没有登记'],['bad','有问题']];let f='all';
-const hit=(x,k)=>k==='all'||x.k===k||x.st===k||(k==='bad'&&x.b.length>0);
-$('fs').innerHTML=F.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${t} ${S.filter(x=>hit(x,k)).length}</button>`).join('');
-const draw=()=>{const q=$('q').value.trim().toLowerCase();let c=0;S.forEach((x,i)=>{const ok=hit(x,f)&&(!q||JSON.stringify(x).toLowerCase().includes(q));$('s'+(i+1)).hidden=!ok;c+=ok});$('count').textContent=c?`显示 ${c} 个`:'没有符合的 skill，换个字试试'};
-$('fs').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.k;for(const y of $('fs').children)y.setAttribute('aria-pressed',y===b);draw()};
+$('map').innerHTML=stages.map((t,i)=>`<section class="card"><h3>${t}</h3>${S.map((x,j)=>x.s===i&&x.k==='g'?`<a href="#s${j+1}"><b>${j+1}</b><span>${x.n}</span></a>`:'').join('')}</section>`).join('');
+const row=(x,i)=>`<details class="sk" id="s${i}"><summary><span class="num">${i}</span><div><strong>${x.n}</strong><p>${x.d}</p></div>${FX[i]?`<span class="st lost">${FX[i]}</span>`:'<span></span>'}<span class="chev" aria-hidden="true"></span></summary><div class="body"><div><h3>你的要求</h3>${ul(x.r)}</div><div><h3>交出来的东西</h3><p>${x.o}</p><h3>讲什么会用到</h3><p>${x.w}</p><h3>档案</h3><code>${x.p}${x.id}/SKILL.md</code>${x.b.length?`<div class="bad"><h3>${FX[i]?'要修的地方':'备注'}</h3>${ul(x.b)}</div>`:''}</div></div></details>`;
+const rows=k=>S.map((x,j)=>x.k===k?row(x,j+1):'').join('');
+$('list').innerHTML=rows('g');$('sylist').innerHTML=rows('s');
+const F=[['all','全部'],...stages.map((t,i)=>[String(i),t]),['fix','要修的']];let f='all';
+const hit=(x,k,i)=>x.k==='g'&&(k==='all'||String(x.s)===k||(k==='fix'&&!!FX[i+1]));
+$('fs').innerHTML=F.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${t}<b>${S.filter((x,i)=>hit(x,k,i)).length}</b></button>`).join('');
+const press=()=>{for(const y of $('fs').children)y.setAttribute('aria-pressed',y.dataset.k===f)};
+const draw=()=>{const q=$('q').value.trim().toLowerCase();let c=0;S.forEach((x,i)=>{if(x.k!=='g')return;const ok=hit(x,f,i)&&(!q||JSON.stringify(x).toLowerCase().includes(q));$('s'+(i+1)).hidden=!ok;c+=ok});$('count').textContent=c?`显示 ${c} 个`:'没有符合的 skill，换一个字试试。'};
+$('fs').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.k;press();draw()};
 $('q').oninput=draw;
-let open=false;$('all').onclick=()=>{open=!open;document.querySelectorAll('.sk').forEach(d=>d.open=open);$('all').textContent=open?'全部收起':'全部打开'};
-const go=()=>{const m=/^#s(\d+)$/.exec(location.hash),d=m&&$('s'+m[1]);if(d){f='all';$('q').value='';for(const y of $('fs').children)y.setAttribute('aria-pressed',y.dataset.k==='all');draw();d.open=true;d.scrollIntoView()}};
+let open=false;$('all').onclick=()=>{open=!open;document.querySelectorAll('#list .sk').forEach(d=>d.open=open);$('all').textContent=open?'全部收起':'全部打开'};
+const go=()=>{const m=/^#s(\d+)$/.exec(location.hash),d=m&&$('s'+m[1]);if(d){f='all';$('q').value='';press();draw();d.open=true;d.scrollIntoView()}};
 addEventListener('hashchange',go);
-$('map').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();go()}};
+$('map').onclick=$('flow').onclick=$('play').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();go()}};
+document.querySelectorAll('#flow a,#play a').forEach(a=>{const x=S[a.hash.slice(2)-1];a.title=x.n;a.setAttribute('aria-label',`第 ${a.textContent} 个：${x.n}`)});
+// 四步笔记本：以后加内容只改这里。t 名字, d 一句话, h 做法（一条一行）, sk 用到的 skill 号码
+const P=[
+{t:'问题',d:'客人为什么要选择我们。先想清楚这个产品或 service 卖给谁、人家为什么要买。',wide:1,i:[
+{t:'为什么人家要买',d:'先看产品，再看人',g:[
+{t:'这个产品或 service',l:['适合谁？','符不符合外面大多数人要的东西？','为什么人家要买？为什么选择我们？']},
+{t:'我们的客户群是谁',l:['他们是什么样的一群人？']}]},
+{t:'为什么这群人不付钱',d:'四个可能的原因，一个一个对',g:[
+{t:'四个条件',o:1,l:['<strong>切入点不同：</strong>我们讲的，是不是他在意的？','<strong>付不起：</strong>这个价钱，他是不是给不起？','<strong>太容易得到：</strong>他是不是在别的地方很容易就拿到？','<strong>市场上已经很多：</strong>是不是到处都有人卖一样的东西？']}]},
+{t:'把问题全部列出来',d:'每一个问题，就是一个可以卖的解法',g:[
+{t:'照他的路走一遍',o:1,l:['写下他最想要的结果。','写下他要做的每一件事，从买之前到买之后。','每一件事，用右边四个角度找出他会卡在哪里。','每一个卡点改成「怎样……」，就变成解法清单。']},
+{t:'他会卡住的四个角度',l:['<strong>不值得：</strong>花这个钱划算吗？','<strong>不相信：</strong>对我没有用，我做不到。','<strong>太麻烦：</strong>很难、很乱、我不喜欢。','<strong>太久：</strong>我没时间，要等很久才看到效果。']}]}]},
+{t:'Solution',d:'三种把人带进来的方式，带进来的人都会变成 leads，再进 Money model。',wide:1,i:[
+{t:'做广告',d:'花钱把人带进来。做法在第 3 步的「Paid ads」',sk:[8,10]},
+{t:'自然流量',d:'不花广告费的内容。做法在第 3 步的「发内容」',sk:[12,14,34]},
+{t:'Lead magnet',d:'先送一样东西，筛出有兴趣的人，把信任拉高，再成交',sk:[6,9,31],g:[
+{t:'先看他信不信任你',l:['<strong>已经信任你的人：</strong>直接给 call offer。通话本身要有价值，在通话里成交。','<strong>还不太信任你的人：</strong>先给 lead magnet，筛出对产品有兴趣的人，把信任拉高，再给 call offer 成交。']},
+{t:'三个切入点',l:['<strong>Pain point：</strong>讲他正在面对的问题，再讲我们怎样帮到他。','<strong>Free trial：</strong>先让他有限度地用，要用完整的就付钱。','<strong>第一步免费：</strong>第 1 步免费，第 2 到第 10 步要付钱。']},
+{t:'四种呈现方式',l:['Software','课程或 live event','免费的 service','有实体产品就给 sample','做出来之后拿去 A/B test']},
+{t:'给什么、卖什么',l:['给的是最 core 的知识，全是干货。','要让外面的人很容易看懂、很容易用。','卖的是 implementation，帮他真的做出来。']},
+{t:'CTA 怎样写',l:['讲清楚他拿了这个可以做什么：清楚、简单、直接，叫他做一个动作。','再给他现在就要拿的理由，三选一：<strong>吓他</strong>（这件事很重要）、<strong>urgency</strong>（现在不拿就错过）、<strong>给一个 reason</strong>。','清楚最重要，不用花俏。']},
+{t:'做一个 lead magnet 的 7 步',o:1,l:['照这个问题，想清楚要吸引哪一种顾客。','我们怎样解决他的问题。','用哪一种方式呈现。','标题要有趣，而且一看就懂。','很容易拿到、很容易消化，整个流程要简单。','里面全是干货。不用教怎样 implement，但要讲最 core 的东西。','讲清楚拿了之后下一步做什么、为什么这是好主意、它怎样改变他。要讲得清楚，而且可以复制。']}]}]},
+{t:'Leads',d:'自己去找，有四种方法。',wide:1,v:'leads',i:[
+{t:'Warm outreach',d:'1 对 1，找已经认识你的人：email、call、WhatsApp',sk:[16,17],g:[
+{t:'10 个 step',o:1,l:['拿名单。','选平台：email、call 还是 WhatsApp。','每个人的讯息都要 personalize，先看他的 social media。','联络他。','用 ACA 暖场。','请他介绍朋友：「如果你觉得不错，可以 invite 你的朋友。」','有兴趣的，给他一个很好的 offer。','从名单最上面再来一次。','开始收费。','保持名单是暖的。']},
+{t:'ACA 法则',l:['<strong>Acknowledge：</strong>重复他讲的重点，提他最近做的事。','<strong>Compliment：</strong>照他讲的内容称赞他。','<strong>Ask：</strong>再问他一个问题，让他继续讲。']},
+{t:'新产品：头 5 个免费',l:['换好评、testimonial 和 feedback。','拿 feedback 去改产品。','请他们介绍给家人朋友。']}]},
+{t:'发内容',d:'1 对多，养已经认识你的人：hook、retain、reward',sk:[5,12,14,34],g:[
+{t:'Hook：让他停下来',l:['<strong>题目从哪里来：</strong>最近发生的事、现在正在做的事、流行的事、把一个想法做出来。','<strong>标题至少放两样：</strong>刚发生、跟他有关、名人、离他近、有冲突、很少见、还没完。','样子要像那个平台上大家爱看的内容。']},
+{t:'Retain：让他看下去',l:['让他想知道「接下来呢」。','三种写法：清单、步骤、故事，可以混着用。']},
+{t:'Reward：让他觉得值得',l:['标题答应什么，就给足什么。','没有太长，只有太闷。','看观众有没有变多，就知道够不够好。']},
+{t:'怎样开口卖',l:['先一直给，给到他们自己来问。','要开口，就发大约 10 篇内容再卖 1 次；长片可以把 offer 放在里面。','不确定卖什么，先推 lead magnet。','一次只叫人做一件事。']},
+{t:'怎样放大',l:['讲「我怎样做」，不要讲「你应该怎样做」。','重要的话要一直重复，不是每个人都看到。','跑得好的内容，拿去做广告，也给 sales 用。','两条路：先做满一个平台再加下一个，或先上全部平台再加量。']}]},
+{t:'Cold outreach',d:'1 对 1，找还不认识你的人',g:[
+{t:'陌生人的三道关',l:['<strong>找对人：</strong>先有一份对的名单。','<strong>让他理你：</strong>先查一下他，第一句就讲跟他有关的事。','<strong>让他回你：</strong>30 秒内给他又大又快的好处。']},
+{t:'讯息怎样写',l:['字要很简单，小学生也看得懂。','送的东西，要是别人平时会付钱买的。','没有人要，就送更好的。例如从「免费咨询」换成「免费帮你做」，要的人变 3 倍。']},
+{t:'量和跟进',l:['同一个人，用不同方式联络几次。','整份名单 3 到 6 个月后再来一次，他的情况可能变了。','他说不要，就不要再找他。','Email 目标：100 个人里有 3 个有兴趣。','产品单价低，就改去找 affiliate，不要一个一个找客人。']}]},
+{t:'Paid ads',d:'1 对多，找还不认识你的人。每一句都要看得到画面',sk:[8,10],x:'ads',g:[
+{t:'第 1 步：选一个角度',l:['一支广告只讲一件事。','<strong>讲什么：</strong>他想要的结果、机会多大、多快、多轻松，或它们的反面。','<strong>谁在看：</strong>他自己、家人、朋友、同事、对手。','<strong>什么时候：</strong>过去、现在、将来。','三样各选一个，就是一个角度。']},
+{t:'第 2 步：写成三段',o:1,l:['<strong>Call out：</strong>头 5 秒就是一个画面，让他觉得「这个是我」。','<strong>Value：</strong>一个有名字、有身份的人，做了什么，多久之后，得到什么结果。','<strong>CTA：</strong>只叫他做一个动作，讲清楚按哪里、会拿到什么。']},
+{t:'第 3 步：整支文案对一次',o:1,l:['有没有<strong>数字</strong>？','有没有<strong>人</strong>，他是什么<strong>身份</strong>？','有没有<strong>时间</strong>？','有没有<strong>动词</strong>，他做了什么？','有没有<strong>细节</strong>，拍得出来吗？','有没有<strong>感受</strong>？用动作讲，不要直接讲「很难过」。','最后有没有<strong>结果</strong>？','陌生人看一次就懂吗？不懂就重写。']},
+{t:'第 4 步：出很多版本',l:['10 支主片配 30 个开头，就有 300 个版本。','先找出最好的开头，再套到全部广告。','去 ad library 找跑超过一个月的广告，拆 50 支来学。']},
+{t:'第 5 步：给谁看、接去哪里',l:['先用旧客名单做 lookalike，再加年龄、地区、兴趣。','没有名单，就先用兴趣。','落地页第一眼，要接回广告里的那个画面和那句话。']},
+{t:'第 6 步：钱怎样花',l:['先装好追踪，再花钱。','试一支新广告，最多花一个新客头 30 天付给你的钱的 2 倍。','花到 1 倍还没有一个 lead，就关掉。','找到会赢的那支，才大力加钱。','一个客人一生的毛利，最少要是拿到他的成本的 3 倍。']}]},
+{t:'每天做多少',d:'先做多，再做好，最后才做新的',g:[
+{t:'Rule of 100',l:['每天联络 100 个人，或花 100 分钟做内容，或花 100 分钟做广告。','连续 100 天。先选一种做满。']},
+{t:'More → Better → New',o:1,l:['<strong>More：</strong>把有效的做到做不动。','<strong>Better：</strong>找出最多人掉的那一步，每个平台一星期只测一样。','<strong>New：</strong>先加新版位，再加新平台，最后才加新方法。']}]}]},
+{t:'Money model',d:'把几个 offer 排成一条路：先收回成本，再赚更多，最后一直收。',wide:1,v:'money',i:[
+{t:'Offer 怎样做到很值',d:'Value stack 和定价，全部 offer 的底',g:[
+{t:'四个旋钮',l:['<strong>Dream outcome ↑：</strong>他想要的结果。讲他到了那里的样子，别人怎样看他。','<strong>Perceived likelihood of achievement ↑：</strong>让他觉得自己真的能达到目标，用见证、数字、保证。','<strong>Time delay ↓：</strong>让他很快有第一个小成果。','<strong>Effort &amp; sacrifice ↓：</strong>帮他做，少叫他放弃喜欢的东西。']},
+{t:'做 Value stack 的 5 步',o:1,l:['写下他想要的结果。','列出全部卡点。','每个卡点变成解法。','想出每个解法可以怎样给：1 对 1、小组、1 对多；自己做、陪他做、帮他做。','删掉不值钱的，留下价值高的，叠成一套。优先留做一次可以一直用的。']},
+{t:'怎样定价',l:['先把价值拉高，再加价。不要靠便宜赢。','收得高，客人更认真，你也有钱服务得更好。','新 offer 先卖便宜一点，拿到 feedback，再一级一级加价。','加到赚的总数开始变少，就停。']}]},
+{t:'Perceived likelihood of achievement 怎样呈现',d:'11 种方法，让他相信自己真的能达到目标',x:'proof',g:[]},
+{t:'Enhance offer 的五样工具',d:'东西不变，让人更想现在买',x:'push',g:[
+{t:'Scarcity：数量有限',l:['限总客户数、每星期收几个，或每一班几个。','卖完了要告诉大家。','下次开的位子，比你估计卖得掉的少一点。']},
+{t:'Urgency：时间有限',l:['每班有固定开始日期。','跟着节日换活动名，每次有截止日。','优惠或 bonus 到期就换。','要加价，先通知还在考虑的人。']},
+{t:'Bonus：加东西，不减价',l:['每个 bonus 解决一个他担心的事。','取一个有好处的名字，标真实价钱。','工具和 checklist 比多一堂课更好。','可以找别的商家送东西，互相带客。','1 对 1 时先叫他买；他犹豫，才一样一样加。']},
+{t:'Guarantee：风险我来背',l:['写法：多久内没有拿到什么结果，我们就做什么。','<strong>无条件：</strong>不喜欢就退，适合便宜的产品。','<strong>有条件：</strong>他做完该做的还没结果，就免费做到有。','<strong>不退款：</strong>要讲出真的原因。','<strong>按成绩收费：</strong>没有成绩就不用付。']},
+{t:'Name：M-A-G-I-C',l:['<strong>M</strong> 为什么现在有这个活动','<strong>A</strong> 给谁','<strong>G</strong> 达到什么','<strong>I</strong> 多久','<strong>C</strong> 用什么装：Challenge、Blueprint、Bootcamp','用 3 到 5 样就够。广告疲劳时先换图，再换文案，再换名字。']}]},
+{t:'1 · Attraction offer',d:'把陌生人变成客人，先收回成本',g:[
+{t:'Giveaway',l:['送一个大奖，奖品就是你想大家买的东西。','中奖的只有几个，其他人拿到优惠价。','3 到 7 天截止。真的要有人中，先查当地法律。']},
+{t:'Decoy offer',l:['广告讲免费或便宜的简单版。','人来了，把简单版和高级版摆在一起。','差别越大，越多人选高级版。']},
+{t:'Buy X get Y free',l:['免费的要多过付钱的：买 1 送 2，比买 2 送 1 强。','送的可以是别的东西。','先算好利润，收了钱要真的交得出。']},
+{t:'现在付少，或以后付多',l:['<strong>以后付：</strong>先用，满意才收原价。','<strong>现在付：</strong>便宜 20–50%，再加 bonus。','结果要讲得清楚：有就是有，没有就是没有。']},
+{t:'Win your money back',l:['先付钱，达到目标就拿回来，或变成下一个产品的 credit。','条件就是会让他成功的那几件事。']}]},
+{t:'2 · Upsell',d:'他买了，马上解决下一个问题',g:[
+{t:'Classic',l:['「有了 X，就一定要有 Y。」买脚车，就要头盔。','问题一出现，就马上给解法。','先推利润比较高的。']},
+{t:'Menu',o:1,l:['告诉他哪些不需要。','告诉他哪些需要、怎样用。','问他要 A 还是 B，不问要不要。','让他付钱很方便。']},
+{t:'Anchor',l:['先介绍贵 5 到 10 倍的高级版。','他觉得太贵，再给主产品，主要功能一样。','高级版要是真的想卖的，有人会买。']},
+{t:'Rollover',l:['把他付过的钱，当成下一个产品的 credit。','下一个最少卖 credit 的 4 倍。','适合旧客、不满意的客人，和刚买完的人。']}]},
+{t:'3 · Downsell',d:'他说不要，换付法或换内容，绝不减同一样东西的价',g:[
+{t:'换付法：分期',o:1,l:['先讲原价，一次付清有优惠。','信用卡或第三方分期。','现在一半，发薪再一半。','问他 1 到 10 有多想要。8 分以上才继续。','分 3 次。','平均分期。']},
+{t:'换付法：有条件试用',l:['免费试用，但要做到指定的功课；没做到才收费。','条件就是会让他成功的事。','中间安排几次见面，顺便讲下一个 offer。','收费条件要在他给卡之前讲清楚。']},
+{t:'换内容：拿掉一样',l:['减数量、减服务，或拿掉保证，价钱才跟着降。','先拿掉最值钱的那样，很多人会回头买原本的。','全部都不要，就给自己做的版本。','可以用好评、testimonial、介绍朋友换折扣。']}]},
+{t:'4 · Continuity',d:'让他一直买，每个月或每年继续付',g:[
+{t:'送 bonus',l:['现在加入，就送一样比第一期还值钱的东西。','主要讲 bonus，不要只讲「加入会员」。','单买价定在月费的 2 倍，大约 70% 的人选会员。']},
+{t:'送时间',l:['答应长期，就送几个月。','可以放前面、放最后、平均分，或付了 1 到 2 期才给。','放最后，走的人比较少。']},
+{t:'免 setup fee',l:['按月来：先付月费 3 到 5 倍的开户费，随时可走。','答应一年：开户费全免，提早走才补付。','怎样取消要讲清楚。']}]},
+{t:'把四种 offer 拼起来',d:'设计你自己的 money model',g:[
+{t:'照这个顺序做',o:1,l:['选一个 attraction offer，做到会稳定来客人。','加 upsell。头 30 天赚的，要多过拿到和服务这个客人的成本。','加 downsell，接住说不要的人。','加 continuity，每个月继续收。','一次只做好一个，稳了才加下一个。']},
+{t:'例子：Gym',l:['<strong>Attraction：</strong>付钱参加挑战，达标拿回钱','<strong>Downsell：</strong>分 2 次、分 3 次、有条件试用','<strong>Upsell：</strong>配合目标的保健品','<strong>Continuity：</strong>签 12 个月，每个月少 $50']},
+{t:'例子：卖狗粮',l:['<strong>Attraction：</strong>买 4 个月送 2 个月','<strong>Upsell：</strong>玩具、维他命','<strong>Downsell：</strong>那就只要狗粮','<strong>Continuity：</strong>6 个月后自动按月续']},
+{t:'做新 project 时填这张',l:['卖给谁，他最痛的是什么：','Attraction 用哪一种、卖多少：','买了之后，下一个问题是什么，卖什么：','说不要的话，换付法还是换内容：','什么东西可以让他每个月付：']},
+{t:'少东西可以卖怎么办',l:['先想 100 种卖同一样东西的方式，不是做 100 样东西。','中间缺一格，可以卖别人的产品收佣金。']}]}]}
+];
+const ol=a=>`<ol>${a.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+const ico=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const V={
+push:`<div class="aim"><strong>Scarcity 和 Urgency 的目的：制造压迫感</strong>数量有限、时间有限，再一直问他安排到了没有，让他觉得「哎呀，要快点」。</div>
+<p class="vt">Sample：今天卖一个课程，可以这样讲</p>
+<div class="chat">${[
+['Scarcity','位置有限，怕拿不到',['这个课程目前还有最后 5 个位置，需要我帮你保留吗？','今天早上又有 2 个人报名，现在剩 3 个。你的名字要我先放进去吗？']],
+['Urgency','快来不及了，催他现在决定',['目前位置快满了，你那边安排到了吗？','星期五晚上 12 点截止报名，星期一就开课。要我现在帮你登记吗？','早鸟价今晚 12 点结束，明天恢复原价。你要用今天的价钱吗？']]
+].map(([a,b,c])=>`<div><strong>${a}</strong><span class="vt">${b}</span>${c.map(t=>`<p>${t.replace(/[^。，]+？$/,'<b>$&</b>')}</p>`).join('')}</div>`).join('')}</div>
+<div class="scene">${[
+['先讲一个事实','还有最后 5 个位置'],['最后一定问他一个问题','需要我帮你保留吗？'],['他没回，就用新的数字再跟进','从 5 个变 3 个，再到最后一天']
+].map(([a,b])=>`<div><em>${a}</em>${b}</div>`).join('')}</div>
+<p class="vt">一次比一次紧，这样跟进</p>
+<div class="chat one"><div>${[
+['第 1 次','这个课程还有最后 5 个位置，需要我帮你保留吗？'],
+['第 2 次','早上又有 2 个人报名，剩 3 个了，你那边安排到了吗？'],
+['第 3 次','现在剩最后 1 个，今晚 12 点截止，你的名字要我放进去吗？'],
+['最后 1 小时','还有 1 小时就关了，后面还有人在问，这个位置你还要吗？']
+].map(([a,b])=>`<p><em>${a}</em>${b.replace(/[^。，]+？$/,'<b>$&</b>')}</p>`).join('')}</div></div>
+<p class="vt">每一句的最后，永远是问号，不是句号</p>
+<div class="vs"><b>句号，他看完就算</b><b>问号，他会想回你</b>${[
+['还有最后 5 个位置。','还有最后 5 个位置，<b>需要我帮你保留吗？</b>'],
+['目前位置快满了。','目前位置快满了，<b>你那边安排到了吗？</b>']
+].map(([a,b])=>`<div>${a}</div><div>${b}</div>`).join('')}</div>
+<p class="vt">位置、截止日、「还有人在问」都要是真的。他发现是假的，下一次就不会再信。</p>`,
+proof:`<div class="proof">${[
+['自己的故事','证明他要的东西，我们自己做到过'],
+['Testimonial','别人已经得到他想要的结果'],
+['好评','我们收到的开心 review'],
+['证书','Certificate、第三方认证'],
+['数字和研究','用数字、统计、研究，支持你要他相信的结果'],
+['专家担保','有专家替我们说话'],
+['新的、独特的地方','他以前没有试过，也没有失败过，所以这次可能会成功'],
+['名人推荐','「他们都信，我也应该信。」'],
+['保证','保证他会达到'],
+['讲中他的痛','把他这个人、他现在的痛讲得很准，要非常 specific'],
+['现场做给他看','Live 示范结果，或录下它发生的过程']
+].map(([a,b],i)=>`<div><em>${i+1}</em><strong>${a}</strong>${b}</div>`).join('')}</div>`,
+ads:`<p class="vt">不要直接讲，用一个画面讲</p>
+<div class="vs"><b>太虚</b><b>有画面</b>${[
+['他没有回我','晚上 12 点，我发信息给他。两个蓝勾，没有回。12 点 10 分，他连发了 3 个 story。'],
+['生意不好','星期六下午 3 点，店里 12 张桌子，只坐了 1 张。'],
+['钱留不住','25 号出粮，28 号户口剩 RM212。'],
+['我很累','凌晨 1 点，孩子睡了，我还在电脑前改第 7 版报价。']
+].map(([a,b])=>`<div>${a}</div><div>${b}</div>`).join('')}</div>
+<p class="vt">一个画面怎样拼出来（示范）</p>
+<div class="scene">${[
+['时间','晚上 12 点'],['人和身份','开装修公司的阿明'],['动作','把报价发给客人'],['细节和数字','两个蓝勾，没有回。12 点 10 分，客人连发 3 个 story'],['感受','他把手机盖在桌上，又拿起来看'],['结果','那张 RM38,000 的单，第二天给了别人']
+].map(([a,b])=>`<div><em>${a}</em>${b}</div>`).join('')}</div>
+<p class="vt">上面的数字是示范。真的出广告时，见证、数字、结果都要用真的。</p>`,
+leads:`<div class="q4 big"><i></i><b>Warm：认识你的</b><b>Cold：不认识你的</b><b>1 对 1</b><div><strong>Warm outreach</strong>email、call、WhatsApp</div><div><strong>Cold outreach</strong>找名单，一个一个联络</div><b>1 对多</b><div><strong>发内容</strong>hook、retain、reward</div><div><strong>Paid ads</strong>call out、value、CTA</div></div>`,
+money:`<div class="eq"><span class="vt">一个 offer 值不值，看这条式</span><div class="fr"><div><strong>Dream outcome <u>↑</u><small>他想要的结果</small></strong><i>×</i><strong>Perceived likelihood of achievement <u>↑</u><small>他觉得自己能达到目标的机会</small></strong></div><div><strong>Time delay <u>↓</u><small>要等多久</small></strong><i>×</i><strong>Effort &amp; sacrifice <u>↓</u><small>要多辛苦、牺牲多少</small></strong></div></div><b>= Value</b></div>
+<div class="four mmv"><div>${ico('<path d="M4 5h7a7 7 0 0 1 0 14H4v-4h7a3 3 0 0 0 0-6H4z"/><path d="M8 5v4M8 15v4"/>')}<em>1</em><strong>Attraction</strong>陌生人变客人</div><div>${ico('<path d="M12 3 4 12h4v9h8v-9h4z"/>')}<em>2</em><strong>Upsell</strong>买了，再买更多</div><div>${ico('<path d="M12 21l8-9h-4V3H8v9H4z"/>')}<em>3</em><strong>Downsell</strong>说不要，换一个方式</div><div>${ico('<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>')}<em>4</em><strong>Continuity</strong>一直买</div></div>`};
+const chips=k=>k?`<span class="chips">${k.map(n=>`<a class="chip" href="#s${n}">${n}</a>`).join('')}</span>`:'';
+$('play').innerHTML=P.map((x,i)=>`<section class="pstep card wide" id="p${i+1}"><div class="head"><span class="no">0${i+1}</span><h3>${x.t}</h3><em>${x.i.length} 条</em></div><p class="d">${x.d}</p>${x.v?`<div class="viz">${V[x.v]}</div>`:''}${x.i.map(y=>y.g?`<details class="pi"><summary><div><b>${y.t}</b>${y.d}</div>${chips(y.sk)}<span class="chev"></span></summary>${y.x?`<div class="viz in2">${V[y.x]}</div>`:''}${y.g.length?`<div class="grp">${y.g.map(g=>`<div><h4>${g.t}</h4>${g.o?ol(g.l):ul(g.l)}</div>`).join('')}</div>`:''}</details>`:`<div class="pi flat"><div><b>${y.t}</b>${y.d}</div>${chips(y.sk)}</div>`).join('')}</section>`).join('');
+let po=false;$('pall').onclick=()=>{po=!po;$('play').querySelectorAll('details').forEach(d=>d.open=po);$('pall').textContent=po?'全部收起':'全部打开'};
+document.querySelectorAll('#play .chip').forEach(a=>{const x=S[a.hash.slice(2)-1];a.title=x.n;a.setAttribute('aria-label',`第 ${a.textContent} 个：${x.n}`)});
+const pair=([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`;
 $('rules').innerHTML=[
 ['名字','一律「林舒苑」，头衔「奇门遁甲战略导师」。'],
 ['先看图，再渲染','先给分镜检查图，你点头才渲染。'],
@@ -185,7 +551,7 @@ $('rules').innerHTML=[
 ['素材分开用','横版广告用 C0001–C0048，竖版内容片用 C0049–C0060。'],
 ['声音用真的','片尾 CTA 用她本人的声音，试过的 AI 克隆你都说不像。'],
 ['钥匙和删档','钥匙不印出来、不进 repo。只删自己产生的档案。']
-].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+].map(pair).join('');
 $('fmt').innerHTML=[
 ['横版广告','16:9 · 1 分钟内 · 1.1 倍速',['痛点钩子，教方法，介绍老师，报名 CTA。','大约 15 秒才换一次 B-roll，讲重点时她缩进右下圆框。','兰亭黑特粗、斜 3D 立体字，讲到才出现。']],
 ['竖版内容片','9:16 · 60 秒内 · 1.15 倍速',['玫红模板，每 5–8 秒换效果，只用 1 个 B-roll。','不用圆框；片尾浮出「正能量」。']],
@@ -202,19 +568,20 @@ $('made').innerHTML=[
 ['学员见证文案','Lara、Louis、MingFang、Rachel、Selina、Wallances，共 6 位。'],
 ['剧情广告','过路财神、W1–3、D07–09、Z1–3 的剪片脚本，加几份 FB 文案。'],
 ['活动讯息','「犯太岁逆运之战」的 email 和 WhatsApp，「玄学群英会」的 WhatsApp。']
-].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+].map(pair).join('');
 $('fixes').innerHTML=[
-['大部分 skill 叫不出来','Claude Code 在这个 repo 只会自动载入 .claude/skills/ 里的 skill，那里只有第 14、15 个。第 1、3、5、6、7、8、16 个连 CLAUDE.md 都没提。另外第 2、4、11、13 个在 CLAUDE.md 里有名字，但位置写错或没写。'],
-['4 个 skill 被提到，但不存在','new-project-intake（开新 project 的问卷）、drama（写剧本）、aigoal-landing（通用落地页）、aigoal-social（排程和自动私讯）。repo 和这台电脑的 skill 资料夹里都没有。'],
+['按不按 Run，两个答案','CLAUDE.md 说绝不按 Run。第 23、32 个说你叫跑就可以跑，跑之前先讲点数。第 10 个也是你点名才跑。'],
+['钥匙可不可以贴在对话里','第 32 个和第 23 个可以；第 3、7、8 个说不要。'],
+['价钱怎么念，两个答案','第 24 个写「令吉」，第 32 个说讲「块」，不要「令吉」。'],
+['4 个找不到的，补回了 3 个','drama、aigoal-landing、aigoal-social 都有了。只剩 new-project-intake（开新 project 的问卷）还没有，CLAUDE.md 却叫人先跑它。'],
 ['片尾 CTA 有两个答案','第 12 个说 11-14 起停用整屏 CTA；同一份的出片指令、EXPERTS.md、舒苑的 CLAUDE.md 和第 2 个还叫人接 CTA。'],
 ['报名 CTA-2 不能用，但还在用','HANDOFF.md 说 C0039 是男声，不能用；同一份又叫人片子太长时换成 CTA-2，第 2–14 集总览里有 11 集写着用它。'],
 ['数字人舒苑讲了两次，答案相反','HANDOFF.md 铁律说不用数字人；后面的 B-roll 步骤又说正面画面可以用。'],
 ['下 banner 有几个版本','舒苑的 CLAUDE.md 说广告和内容片一律用 banner_bottom_2027.png；1:1 说明和学员见证用的是别的档。'],
 ['交片画质不一致','HANDOFF.md 交压缩过的手机版；第 12 个里面一条说交手机版，另一条说只交高画质、不要再压。'],
 ['剧情广告的 skill 落后了','做法已经走到 1:1 加上下 banner，skill 还是直版，而且要用的脚本不在 repo。'],
-['通用和舒苑专用混在一起','钩子、Lead magnet、AIGOAL WhatsApp 任何行业都能用，却放在舒苑的资料夹。两个 WhatsApp skill 又重复。'],
-['这台电脑缺素材','舒苑的成片、竖版片、B-roll、下 banner 和 .env 都不在这台。大素材本来就不放 GitHub，要先从 iCloud 或 Drive 拉回来才能出片。'],
-['说明文件太多份','README 有两份，内容不同，里面有几条 skill 连结是错的。CLAUDE.md 有两层，另外还有 AGENTS.md，只有它写「用 The Economist 杂志的设计」。']
+['两组 skill 差不多','落地页（第 31 和 9 个）、WhatsApp（第 16 和 17 个）都是「通用版加舒苑版」，改一边要记得改另一边。'],
+['舒苑的说明有两份','CLAUDE.md 和 AGENTS.md 讲差不多的东西，只有 AGENTS.md 写「用 The Economist 杂志的设计」。']
 ].map(([a,b])=>`<div class="fix"><h3>${a}</h3><p>${b}</p></div>`).join('');
 draw();if(location.hash)go();
 }

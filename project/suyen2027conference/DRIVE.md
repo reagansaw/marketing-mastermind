@@ -24,7 +24,7 @@ Final Video:
 | `remotion/public/suyenh/`、`suyenc/`、`suyenbr/`、`suyenph/` | 剪好的成片 / 竖版片 / B-roll / 照片 |
 | `remotion/node_modules/` | 不用拉，`cd remotion && npm install` |
 
-留在 GitHub 的只有声音：`bgm/`、`remotion/public/audio/`（BGM）、`remotion/public/sfx22/`（音效）。
+声音也不在 GitHub：`remotion/public/audio/`（BGM）、`remotion/public/sfx22/`（音效）一样要自己放回去。每一种片要哪些档，看 `素材清单.md`，或跑 `python3 tools/missing.py suyen2027conference`。
 
 ---
 
