@@ -6,7 +6,7 @@
 - **素材**：工作夹 `~/Downloads/遁甲龟丞相/`（第1集-相亲：反推结果.md、素材/龟丞相.jpg）。
 - **studio 画布**：第 1 集 https://studio.aigoal.ai/workflow?id=bba6e2ac-281c-420b-a09a-436554dd48f1；第 2 集「巳时」 https://studio.aigoal.ai/workflow?id=516fdb5d-ee9d-4b3e-9d70-fa11648a68b3（分镜提示词在 `第2集-巳时/分镜提示词.md`）；第 3 集「腾蛇」 https://studio.aigoal.ai/workflow?id=1915b566-4054-4cb8-ba37-2fcf1e11d7eb（`第3集-腾蛇/分镜提示词.md`）
 
-## 待填（new-project-intake 问卷）
+## 待填
 - 卖什么（课程／算时辰服务／先涨粉）、CTA 怎么写
 - 素材 Drive 链接
 - 龟丞相的声音（用户之后会给自己的录音）

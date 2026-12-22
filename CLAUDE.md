@@ -18,13 +18,13 @@
 | 竖版片尾 CTA（留言「正能量」，不带 BGM） | skill `suyen-cta`（`project/suyen2027conference/skills/suyen-cta/`） |
 | 通用的 skill：钩子、剧本、lead magnet、落地页、WhatsApp、找爆款、画布、剪辑、排程、看数据、AI IP 剧组 | `skills/<名字>/SKILL.md`（27 个，会自动载入） |
 | 这支片缺什么档案 | `python3 tools/missing.py <project> <片种>`（清单在 `project/<name>/素材清单.md`） |
-| 任何新片子要定结构／镜头／节奏（含 webinar、长片） | skill `selling-video-craft`（效果型三段框架、有效画面、赛马） |
-| 要写给模型的指令（口播、分镜、AI 生成画面、复刻爆款） | skill `ai-prompt-formula`（六要素公式、七大专家、Seedance 提示词） |
+| **爆款的核心逻辑**：拆一条片、定结构、写剧情、写到有画面、赛马（含 webinar、长片） | skill `selling-video-craft`，做任何新片先读 |
+| 要写给模型的指令（口播、分镜、AI 生成画面） | skill `ai-prompt-formula`（六要素公式、七大专家、Seedance 提示词） |
 | Suyen 的素材 / 原片 / 品牌档在哪个 Drive | `project/suyen2027conference/DRIVE.md`（链接总表，新链接也贴这里） |
 | 哪一支原片是什么（C0001…） | `project/suyen2027conference/原片目录.md`（写法 `[题目] (C0001)`） |
 | 这一支内容片用什么 style | `project/suyen2027conference/pipeline/内容片-style.md`（开工前先定，版式库插件 `reagansaw/jingjian`） |
 | 这个 project 该用哪组导演／专家、素材在哪个 Drive | `project/<name>/EXPERTS.md`（索引 `project/INDEX.md`） |
-| **开新 project / 新客户 / 没有 EXPERTS.md** | **先跑 skill `new-project-intake` 问卷，问清性质和 Drive 链接再动手** |
+| 开新 project / 新客户 / 没有 EXPERTS.md | 先问清楚卖什么、卖给谁、看完要他做什么、素材在哪里，写进 `project/<名字>/EXPERTS.md` 再动手 |
 
 有冲突时：**Reagan 在对话里的最新指示 > HANDOFF.md > 这份文件**。
 
@@ -35,6 +35,7 @@ skills/<名字>/          通用 skill：任何 project 都能用
 project/<名字>/         一个客户／系列一个资料夹：EXPERTS.md、素材清单.md、文案、手册
   skills/               只有这个 project 用的 skill（舒苑 8 个）
 .claude/skills/         捷径，指去上面两个地方，Claude 靠它自动载入。不要在这里放真的档案
+.agents/skills          指去 .claude/skills，给 Codex 用；AGENTS.md 指去这份 CLAUDE.md，只改这一份
 remotion/  tools/  studio/  bgm/    做片的程式：合成、抠像追踪、建画布、音效索引
 ```
 

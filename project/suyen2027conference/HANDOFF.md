@@ -63,7 +63,7 @@ Reagan 的五步口播广告：画面加台词钩子 3 秒 → 痛点 → 教方
 
 - **时长预算**：原片接起来总长 **≤ 66 秒**，加速 1.1 倍后才会 ≤ 60 秒。脚本太长时：
   - 先剪掉句子之间超过 0.4 秒的停顿（切口都要落在字和字的空隙里）
-  - 再把 CTA-1 换成 CTA-2
+  - 再换成 CTA-1 短版
   - 最后才删脚本里比较不重要的句子。**不能删钩子**
 - 原片脚本结尾如果有它自己的软收尾（像「记得来舒苑老师的战略大会」），一般删掉，换成上面的 CTA。
 - **名字一律是「林舒苑」**（Master Suyen Lim，书封面上写「NO.1 奇门遁甲战略导师」）。whisper 会听成「林苏妍、薛老师、苏妍」，字幕和名牌都要打「林舒苑」。头衔写「奇门遁甲战略导师」。
@@ -240,23 +240,21 @@ nice -n 19 ffmpeg -threads 2 -i out/epN-raw.mp4 -map 0:v -map 0:a -c:v copy \
 nice -n 19 ffmpeg -threads 2 -i <上一个> -c:v libx264 -preset slow -crf 25 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a copy -movflags +faststart <名字>-手机.mp4
 ```
 - 检查：响度、冷场（`silencedetect -40dB 0.4s`）、黑帧，都要过。
-- 手机版通常 8–12MB，传给 Reagan 的是手机版。
+- 交高画质那一支；用户要用手机流量传，才另外出手机版（上面最后一行指令）。
 - 旧版本要删掉（Reagan：「delete 那些没有用的……所有占用空间的都 delete」）。**只删自己产生的**。
 
 ### 4.6 每一集的 B-roll（studio）
 - 照 `studio/suyen_ep1_build.py` 的写法建一个新画布：先跑第一帧图（gpt-image-2），再跑影片（16:9）。
 - **建好画布就停下来**，把链接给 Reagan，他自己 Run。
 - 每一集大约 2–3 个场景：
-  - 教方法的 points：负面的用演员，正面的可以用数字人 Suyen
+  - 教方法的 points：负面的用演员；要出现老师就用原片的她本人，不用数字人
   - 2027 / 赤马红羊：火马火羊横版（`public/suyenbr/ep1_horse_goat_h.mp4` 可以直接重复用）
   - 正能量收尾：彩虹吉祥羊（`goat_positive.mp4`，可以重复用）
-- 数字人的参考图：`studio/assets/ref_suyen_face.jpg`，是她 C0037 的正面截图。prompt 里要写清楚：短 bob、眼镜、珊瑚粉西装、金项链，「Keep her face, hair, glasses and outfit exactly the same as @image1」。
 - 已经有、可以直接重复用的 B-roll 在 `remotion/public/suyenbr/`：
   - `p1_tired`：加班累垮的老板
   - `i2_team`：老板带整队人冲出门，撞进雾里
   - `p6_points`：学费、医院账单、存款崩盘，三个镜头
   - `ep1_yearchart`：奇门年盘浮在吉隆坡夜空
-  - `ep1_dh_point`：数字人 Suyen 指年盘、推金棋子
   - `ep1_horse_goat_h`：火马火羊横版
   - `goat_positive`：彩虹吉祥羊
   - `horse_goat_v`：火马火羊竖版
@@ -271,7 +269,7 @@ nice -n 19 ffmpeg -threads 2 -i <上一个> -c:v libx264 -preset slow -crf 25 -m
 
 结构（59.7 秒，1.1 倍速）：
 1. **0–12.7**：钩子 P1。胸口出 RM 数字（呐喊声波）→「没达成」红字在人后 → 讲「精力耗尽」时整画面切到加班老板，右下角是圆框 → 2027 拆成「20」「27」放在脸两边 → 罗盘 →「翻」「倍」
-2. **12.7–26.9**：「奇门遁甲战略大会」在人后。切到年盘 B-roll，再切到数字人 B-roll（圆框跟着人）。points 依序出现：趋势 / 格局 / 宫位·方向·时间点 / 投入 / 防守
+2. **12.7–26.9**：「奇门遁甲战略大会」在人后。切到年盘 B-roll，再切到数字人 B-roll（圆框跟着人；这是第 1 集的旧做法，新的集数不用数字人）。points 依序出现：趋势 / 格局 / 宫位·方向·时间点 / 投入 / 防守
 3. **26.9–40.9**：她本人讲话加名牌，接着是照片墙：台上演讲、千人大会、几百人合照、黄衣大合照、电视节目
 4. **40.9–59.7**：「3 天 · 完全免费」「2027 奇门战略大会」→ 火马火羊配「赤马红羊年」→ 彩虹羊配「抓准趋势」「落实结果」→「马上报名」
 

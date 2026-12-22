@@ -87,4 +87,4 @@ ffmpeg -ss 28.3 -t 2.6 -i ~/Downloads/IMG_1685.MOV -an -threads 2 -vf "crop=1080
 
 代码写的是兰亭黑特粗（`"LTH"`）。奇门解盘那支没有载这个字体，出来是系统默认的宋体，Reagan 看过、收下的就是这个样子。要用兰亭黑就先载 `ivyga/fonts/LantingheiSC-Heavy.ttf`（内容片模板 `SuyenContent.tsx` 的 `useFonts`）。
 
-内容片模板（`SuyenContent.tsx`）里还有一份旧的 `CtaEnd`（3 段，每段 3.1 秒，男生会闪过），那些片没有改。
+**只有奇门解盘 1对1 和单独出一支 CTA 时用这个。** 竖版内容片不接它，片尾是人后层的「正能量」气泡（见 `suyen-content-rose` 铁律 14）。

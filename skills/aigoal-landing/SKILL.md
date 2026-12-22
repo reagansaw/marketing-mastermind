@@ -41,15 +41,18 @@ description: AIGOAL 落地页做法：照 AIGOAL 的文案模板写字，用量�
    - 领取后他会收到什么、从哪里收到（WhatsApp / Email / 下载链接）
    - Thank you 页的下一步：加 Community？报名讲座？（链接要真的）
    - **webinar 另外要问**：活动日期、每天时间、线上还是现场（Zoom / 地点）；每一天真的会讲什么；有没有 VIP（价钱、每样特权和真的定价、要不要收 SST、付款链接）；WhatsApp 社群链接。
-3. **写文案**：lead magnet 照 `references/copy-lead-magnet.md`，webinar 照 `references/copy-webinar.md`，一块一块填。数字、见证、头衔只用真的，没有就留【待补】。
-4. **出 HTML**：复制模板到新文件夹，只改【】里的字、图片和 `:root` 最上面的品牌色。**其他 CSS 不要动**（排版数字在 `references/design.md`）。
-5. **先出手机首屏截图给用户看**（390 宽），点头才写完整页。改字也是先截图看。
-6. **自己检查**（第 4 节清单）。
-7. **放进 app.aigoal.ai**：照 `references/aigoal-import.md`。上线前用手机真的填一次表，确认资料进 CRM、Thank you 页有出来。
+3. **先把 offer 过一次**：照 `references/offer.md`，看他为什么不要、value 够不够、放哪一个 proof、有没有真的 scarcity 或 urgency。缺的先问用户。
+4. **写文案**：lead magnet 照 `references/copy-lead-magnet.md`，webinar 照 `references/copy-webinar.md`，一块一块填。数字、见证、头衔只用真的，没有就留【待补】。
+5. **出 HTML**：复制模板到新文件夹，只改【】里的字、图片和 `:root` 最上面的品牌色。**其他 CSS 不要动**（排版数字在 `references/design.md`）。
+6. **先出手机首屏截图给用户看**（390 宽），点头才写完整页。改字也是先截图看。
+7. **自己检查**（第 4 节清单）。
+8. **放进 app.aigoal.ai**：照 `references/aigoal-import.md`。上线前用手机真的填一次表，确认资料进 CRM、Thank you 页有出来。
 
 ## 2. 文案铁律
 
 - **首屏只放 4 样**：顶条一句戳痛 → 小标（多久 / 什么）→ 大字结果（短语，手机一行最多 6 个字）→ 一句点名「尤其是…的你」+ 一个按钮。
+- **首屏接回广告**：他刚才看的那支广告讲哪一句、哪个画面，首屏就接哪一句。
+- **痛点要有画面**：有时间、有人、有动作、有数字。「生意不好」改成「星期六下午 3 点，12 张桌子只坐了 1 张」。
 - **按钮全页同一句**（例：「立即免费领取」），不要每个按钮换字。
 - **封面不放答案**：讲后果 + 悬念，答案在 lead magnet 里面。
 - **痛点 3 个**：标题讲后果，内文讲画面，最后一句「不是你不够努力，是…」把人带到解决方法。
@@ -75,6 +78,8 @@ description: AIGOAL 落地页做法：照 AIGOAL 的文案模板写字，用量�
 - [ ] 390 宽手机：没有横向卷动，大字没有一个字掉到下一行
 - [ ] 首屏 4 样 + 1 个按钮，按钮在第一屏看得到
 - [ ] 全页按钮同一句，点了都跳到表单
+- [ ] 首屏接得回广告的那一句；案例放的是用户手上最强的 proof
+- [ ] 名额、截止日、保证都是真的，用户确认过
 - [ ] 表单 3 栏：称呼、WhatsApp 号码（必填）、Email（选填）
 - [ ] 没有 `<script>`（平台会剥掉）；没有编出来的数字 / 见证 / 原价
 - [ ] Thank you 页：大大的「领取成功」+ 3 步下一步 + 真的链接
@@ -90,6 +95,7 @@ aigoal-landing/
   SKILL.md                         ← 这份
   references/copy-lead-magnet.md   ← lead magnet 文案 8 块 + Thank you 页，每块怎么填 + 范例句
   references/copy-webinar.md       ← webinar 3 页每块怎么填 + 范例句
+  references/offer.md              ← 写文案前先过：为什么不要、value 公式、proof、scarcity、money model
   references/design.md             ← 品牌色怎么换 + 量好的字体大小、间距
   references/aigoal-import.md      ← 放进 app.aigoal.ai 的规矩
   templates/lead-magnet/optin.html ← 空白模板（改【】就好）

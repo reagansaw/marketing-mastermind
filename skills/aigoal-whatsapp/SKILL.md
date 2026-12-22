@@ -1,11 +1,13 @@
 ---
 name: aigoal-whatsapp
-description: AIGOAL 的 WhatsApp 讯息模板做法，三种：(A) 活动前 7 条预热讯息（问痛 → 我的故事 → 客人案例 + 公布活动 → … → 开场前 1 小时），发给旧名单；(B) webinar 报名后的提醒 beats（报名当下要 YES → 回 YES 才发链接 + Community 小礼物 → 24 小时前「YES 我会出席」→ 3 小时前 → 开始了），用 aigoal 的 webinar 漏斗；(C) lead magnet 领取后（回 YES → 发资料链接 + 进 WhatsApp Community → 推他去看 → 软软带到下一步，follow up 时间由用户定，WABA 建议 24 小时内），用 aigoal 的 lead magnet 漏斗。也做每拍的配图（aigoal 生成），做完问要不要教拿钥匙、直接放进 aigoal 系统。写 WhatsApp 讯息、WhatsApp template、broadcast、群发、webinar 提醒、报名后跟进、lead magnet 发资料 / 领取后讯息、提醒海报时用。
+description: AIGOAL 的 WhatsApp 讯息模板做法，五种：(A) 活动前 7 条预热讯息（问痛 → 我的故事 → 客人案例 + 公布活动 → … → 开场前 1 小时），发给旧名单；(B) webinar 报名后的提醒 beats（报名当下要 YES → 回 YES 才发链接 + Community 小礼物 → 24 小时前「YES 我会出席」→ 3 小时前 → 开始了），用 aigoal 的 webinar 漏斗；(C) lead magnet 领取后（回 YES → 发资料链接 + 进 WhatsApp Community → 推他去看 → 软软带到下一步，follow up 时间由用户定，WABA 建议 24 小时内），用 aigoal 的 lead magnet 漏斗；另外写两种 1 对 1 的：(D) warm outreach，用 ACA 找已经认识你的人；(E) 跟进还在考虑的人，用 scarcity、urgency 加一个问句。也做每拍的配图（aigoal 生成），做完问要不要教拿钥匙、直接放进 aigoal 系统。写 WhatsApp 讯息、WhatsApp template、broadcast、群发、webinar 提醒、报名后跟进、warm outreach、联络旧客人、催单、跟进没有回的人、lead magnet 发资料 / 领取后讯息、提醒海报时用。
 ---
 
 # AIGOAL WhatsApp 讯息
 
-这套讯息是发给**已经留了 WhatsApp 的人**（报名了、领过 lead magnet、旧名单），目的只有一个：**让他当天真的出现**。不在讯息里卖东西、不报价钱。
+这套讯息是发给**已经留了 WhatsApp 的人**（报名了、领过 lead magnet、旧名单），A、B、C 的目的只有一个：**让他当天真的出现**，不在讯息里卖东西、不报价钱。
+
+D 和 E 是负责人自己 1 对 1 发的，做法不同，全部在 `references/outreach.md`；下面第 1–6 段只管 A、B、C。
 
 ## 适合所有行业
 
@@ -18,7 +20,7 @@ description: AIGOAL 的 WhatsApp 讯息模板做法，三种：(A) 活动前 7 �
 | 专业服务（房产、保险、融资、会计） | 说明会、看房会、线上讲座 | 计算表、文件清单、市场报告 | 顾问入行的那一幕 |
 | 课程 / 教练 | 免费讲座、几天的线上营 | 电子书、小测验、迷你课 | 讲师当年卡住的那一幕 |
 
-不管哪一行，讯息里都**不报价钱、不硬卖**，只让他当天出现、或回一个字。
+不管哪一行，A、B、C 的讯息里都**不报价钱、不硬卖**，只让他当天出现、或回一个字。
 
 ## 0. 先分清楚要做哪一种
 
@@ -32,9 +34,10 @@ description: AIGOAL 的 WhatsApp 讯息模板做法，三种：(A) 活动前 7 �
 - 用户说「预热」「7 条」「旧名单」：A。
 - 说「报名后」「提醒」「reminder」「beats」「回 YES 才发链接」：B。
 - 说「lead magnet」「发资料」「电子书 / 指南」「领取后」：C。
+- 说「联络旧客人」「warm outreach」「介绍朋友」「头 5 个免费」：**D**。说「催单」「跟进」「他没有回」「最后几个位」：**E**。两种都照 `references/outreach.md` 写，每一条最后都是问句。
 - 不清楚就问。几种可以一起做。
 
-**做完的流程（三种都一样）：**
+**做完的流程（A、B、C 一样；D、E 写完给他看，由他自己发）：**
 1. 写讯息 → 先交 1–2 条看口气 → 写完全部。
 2. 做配图：`references/photo.md`（B 一定要；C 放资料封面；A 要的话也可以）。
 3. 讯息和照片给用户看，他说可以之后，问他：**「要我直接放进 aigoal 系统吗？要的话，我教你拿钥匙。」**照 `references/aigoal-setup.md` 一步一步教，每一步写进系统之前都先讲给他听。
@@ -125,6 +128,7 @@ C（lead magnet）另外检查：
 ## 档案
 
 - `references/formula.md` — 7 条逐条骨架（每段写什么 + 句型）
+- `references/outreach.md` — D：warm outreach 10 个 step、ACA、头 5 个免费；E：scarcity、urgency 跟进
 - `references/sending.md` — 官方号 / 扫码号怎么发、【名字】怎么换、回 YES 之后
 - `references/webinar-beats.md` — B：报名后 5 拍（A_GATE / AY / B / C / C2）的日程、变量、骨架、Meta 规则
 - `references/lead-magnet.md` — C：领取后 4 拍（M1_GATE / M1Y / M2 / M3），大多数 lead magnet 怎么做、骨架、系统限制

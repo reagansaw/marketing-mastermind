@@ -18,11 +18,11 @@
 - 段内停顿删掉 + 1.15 倍（`content/cutlib.py`）
 - 不要圆框、不要瞄准框，改用聚光灯
 - 一支只用 1 个 B-roll
-- 下 banner 一律用 **`remotion/public/suyenc/banner_bottom_2027.png`**（2026-11-16 起，广告和内容片都用这张；2170×725 → 贴底约 361 高，盖住 y1559 以下，所以贴底的元件要收在 y≤1540）
+- 竖版的下 banner 一律用 **`remotion/public/suyenc/banner_bottom_2027.png`**（1:1 版比例不同，另有专用的，看 `docs/1比1-上下banner.md`；2170×725 → 贴底约 361 高，盖住 y1559 以下，所以贴底的元件要收在 y≤1540）
 - 片尾**不要那张整屏粉红 CTA 卡**（`CTA_ON = false`）；改成最后 3.2 秒左下角人后层「正能量」气泡（`CtaBehind`，写在 `suyenc/kit.tsx`，每一集自动有）
 
 ## 交片去哪里
-影片做完（首页海报 + 下 banner + 片尾 CTA 齐了才算完成）就复制到 iCloud 的 **`Master Suyen`**（2026-11-16 改名，旧名 `Suyen`）：
+影片做完（首页海报 + 下 banner + 片尾「正能量」气泡齐了才算完成）就复制到 iCloud 的 **`Master Suyen`**（2026-11-16 改名，旧名 `Suyen`）：
 
 | 放哪里 | 什么 |
 |---|---|
@@ -43,7 +43,7 @@
 横版影片要出 1:1（1080×1080，上 banner 换字 + 中间影片不裁 + 下 banner 原图）时，先读 `docs/1比1-上下banner.md`，用 `pipeline/square_banner.py` 做。
 
 ## 落地页 / landing page
-做 Suyen 的落地页、lead magnet 领取页、webinar 报名页、opt-in / thank you 页时，先读 `skills/suyen-landing/SKILL.md`（照 Canva 文案模板 + suyen2027.aigoal.ai 排版，有 lead-magnet 和 webinar 两个 category）。
+做 Suyen 的落地页、lead magnet 领取页、webinar 报名页、opt-in / thank you 页时，先读 `skills/suyen-landing/SKILL.md`（模板和排版在 `aigoal-landing`，这份只放舒苑的颜色、真资料和范例）。
 
 ## WhatsApp 讯息
-写 Suyen 的 WhatsApp 讯息、活动 / webinar 前的预热讯息、提醒讯息时，先读 `skills/suyen-whatsapp/SKILL.md`（7 条预热公式；老师故事和学员案例只用真的，没有就留【待补】）。
+写 Suyen 的 WhatsApp 讯息、活动 / webinar 前的预热讯息、提醒讯息时，先读 `skills/suyen-whatsapp/SKILL.md`（7 条公式在 `aigoal-whatsapp`；老师故事和学员案例只用真的，没有就留【待补】）。
