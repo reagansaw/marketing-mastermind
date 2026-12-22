@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill 总览</title>
+<meta name="claude:search" content="A catalogue of every skill, project and house rule in the marketing-mastermind repository, in Chinese. The reader searches and filters 17 numbered skills, opens each to see its requirements and problems, then reads project rules and a list of conflicts to fix. Rose and white, set in heavy Noto Sans SC. Also called skill inventory or skill audit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0d14);--ink:light-dark(#2a1219,#f8ecee);--mute:light-dark(#6d525a,#c9adb4);--line:light-dark(#ecd5da,#4a2631);--soft:light-dark(#fdf1f3,#2a141c);--rose:light-dark(#b52a47,#ff8ba2);--navy:light-dark(#1f2b45,#c3d0ee);--field:#b52a47;--deep:#7f1a33;--warm:#f3e6c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.12;font-weight:900}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.2;font-weight:900;margin-bottom:8px}
+h3{font-size:17px;font-weight:700}
+.lead{max-width:44em;color:var(--mute);margin-bottom:22px}
+header{background:var(--field);color:#fff}
+header p{max-width:42em;margin-top:12px}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.map section{background:var(--deep);padding:14px;border-radius:10px}
+.map h3{color:var(--warm);margin-bottom:8px}
+.map a{display:flex;gap:8px;align-items:baseline;color:#fff;text-decoration:none;padding:8px 0;border-top:1px solid #a94b62;font-size:15px;line-height:1.4}
+.map a:hover{text-decoration:underline}
+.map b{color:var(--warm);min-width:1.3em}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map section:last-child{grid-column:1/-1}}
+@media(max-width:430px){.map{grid-template-columns:minmax(0,1fr)}}
+nav{border-bottom:1px solid var(--line);background:var(--bg);padding-inline:max(5vw,16px)}
+nav div{display:flex;gap:22px;overflow-x:auto}
+nav a{flex:none;padding:12px 0;color:var(--rose);font-weight:700;text-decoration:none}
+@media(min-width:901px){nav{position:sticky;top:0;z-index:2}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+input,button{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+input{flex:1 1 220px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--field);color:#fff;border-color:var(--field)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#count{color:var(--mute);font-size:14px;margin-bottom:6px}
+details.sk{border-top:1px solid var(--line)}
+details.sk:last-child{border-bottom:1px solid var(--line)}
+.sk summary{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px 0;cursor:pointer;list-style:none}
+.sk summary::-webkit-details-marker{display:none}
+.num{font-size:30px;font-weight:900;color:var(--rose);line-height:1}
+.sk summary strong{font-size:18px;font-weight:900}
+.sk summary p{color:var(--mute);line-height:1.5;font-size:15px}
+.st{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid}
+.auto{background:var(--navy);color:var(--bg);border-color:var(--navy)}.listed{color:var(--navy)}.lost{color:var(--rose)}
+.body{padding:0 0 24px 62px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px 36px}
+.body ul,.fmt ul{margin:6px 0 0;padding-left:1.2em}.body li,.fmt li{margin-bottom:5px}
+.body h3{color:var(--navy)}.body div>h3:not(:first-child){margin-top:16px}
+.bad h3{color:var(--rose)!important}
+.bad{background:var(--soft);padding:14px 16px;border-radius:10px;margin-top:16px}
+code{font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--mute)}
+@media(max-width:720px){.sk summary{grid-template-columns:36px minmax(0,1fr)}.st{grid-column:2;justify-self:start}.num{font-size:24px}.body{grid-template-columns:minmax(0,1fr);padding-left:0}}
+.soft{background:var(--soft)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 32px;margin-bottom:34px}
+.rules p{color:var(--mute);font-size:15px}
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.fmt article{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px}
+.fmt article>p{color:var(--rose);font-weight:700;font-size:15px}
+.fmt li{font-size:15px}
+.sub{margin:36px 0 14px;font-size:21px;font-weight:900}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;padding:18px 0;border-top:1px solid var(--line)}
+.fix p{max-width:46em}.fix h3{font-size:18px}
+@media(max-width:720px){.fix{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band"><div class="in">
+<h1>你有 17 个 skill，只有 2 个会自动被叫出来</h1>
+<p>另外 8 个靠 CLAUDE.md 的表格指路，还有 7 个完全没有登记，所以会觉得乱。下面照做片的顺序排好，每个都有号码，你可以直接讲「改第 5 个」。</p>
+<div class="map" id="map"></div>
+</div></header>
+<nav aria-label="页内"><div><a href="#skills">全部 skill</a><a href="#suyen">舒苑的要求</a><a href="#others">其他 project</a><a href="#mess">乱在哪里</a></div></nav>
+<main>
+<section class="band" id="skills"><div class="in">
+<h2>全部 skill</h2>
+<p class="lead">点开看它做什么、你定过的要求、现在有什么问题。内容取自各个 SKILL.md；我只读了文件和核对了档案，没有真的跑过任何一个。</p>
+<div class="tools"><input id="q" type="search" placeholder="搜：封面、WhatsApp、Seedance…" aria-label="搜索 skill"><span id="fs" class="tools" style="margin:0"></span><button id="all" type="button">全部打开</button></div>
+<p id="count" aria-live="polite"></p><div id="list"></div>
+</div></section>
+
+<section class="band soft" id="suyen"><div class="in">
+<h2>舒苑 project 的要求</h2>
+<p class="lead">林舒苑 · 奇门遁甲战略导师。目标是让人报名免费 3 天的 2027 奇门战略大会。主手册是 HANDOFF.md，冲突时以你在对话里的最新指示为准。</p>
+<div class="rules" id="rules"></div>
+<h3 class="sub">每一种片的规格</h3><div class="fmt" id="fmt"></div>
+<h3 class="sub">已经做出来的东西</h3>
+<div class="rules" id="made" style="margin:0"></div>
+</div></section>
+
+<section class="band" id="others"><div class="in">
+<h2>其他 project</h2>
+<div class="fmt" style="margin-top:18px">
+<article><h3>遁甲龟丞相</h3><p>AI 写实短剧系列</p><ul><li>主角是年轻男子，古代官帽加深青官袍，用奇门时辰替人看人生大事，一集一件事。</li><li>第 1 集「相亲」、第 2 集「巳时」、第 3 集「腾蛇」都有 studio 画布。</li><li>用第 3 个（反推爆款）和第 7 个（角色卡）来做。</li><li>还没填：卖什么、CTA、素材 Drive、龟丞相的声音。</li></ul></article>
+<article><h3>aigoal</h3><p>只有 INDEX.md 里的一行</p><ul><li>没有资料夹，也没有 EXPERTS.md。</li><li>卖什么写着「待确认」，素材 Drive 写着「待填」。</li></ul></article>
+</div></div></section>
+
+<section class="band soft" id="mess"><div class="in">
+<h2>乱在哪里</h2>
+<p class="lead">照影响大小排。这些我都还没有改，等你决定。</p>
+<div id="fixes"></div>
+</div></section>
+</main>
+<script>
+{
+const G='project/general-skills/',Y='project/suyen2027conference/skills/',C='.claude/skills/';
+const stages=['找题材、定方法','写文案、做名单','人物和 AI 画面','剪片、出片','发布、跟进'];
+// n 名字, id, s 阶段, k 归属, st 状态, d 一句话, r 要求, o 交什么, w 说什么会用到, b 问题
+const S=[
+{n:'找爆款',id:'find-viral',p:G,s:0,k:'g',st:'lost',d:'找出你这一行最近真的在跑的影片和广告，用「倍数」排名。',
+r:['倍数 = 这条的数据 ÷ 这个账号平常的中位数。3 倍以上才值得拆。','40 条、6 个账号以上才叫证据，12 条只算印象。','前 3 条一定要真的看片，看不到的数字写「待核对」。','只看和记：不下载、不发帖、不点赞、不关注。'],
+o:'一张爆款表、一段白话发现、3 个你可以马上拍的版本。',w:'找爆款、找对标、同行在投什么广告、这周拍什么',b:[]},
+{n:'卖货影片方法',id:'selling-video-craft',p:G,s:0,k:'g',st:'listed',d:'效果型影片怎么想：前、中、后三段，有效画面，多版本赛马。',
+r:['前 3 秒抓停留；中段占一半以上，讲使用加效果；后段只叫人做一个动作。','每个镜头要一眼看懂、看得见结果、刺激冲动，三样都没有就删。','先拍结果，再拍使用，最后讲理由。','至少剪 3 个不同画面的版本去赛马，才下结论。'],
+o:'影片结构和自检清单。',w:'任何新片子要定结构、镜头、节奏',b:['还写着内容片片尾用「9 秒真声 CTA」，这个 11-14 已经停用。']},
+{n:'反推爆款',id:'video-reverse',p:G,s:0,k:'g',st:'lost',d:'给一条参考片，逐镜头拆开，换成你的人物和产品，写成 Seedance 提示词。',
+r:['每张镜头条都要打开看，看不清就写「看不清」。','先忠实看懂，再替换；借结构，不搬别人的脸、品牌、台词。','一段 4–15 秒，提示词最多 1900 字符，同一个人的外形一字不差。','画面里不出字，字全部放后制。','只搭画布，不按 Run。出片后先检查再粗剪。'],
+o:'反推结果.md（镜头表、分段提示词、素材清单、后制清单）、studio 画布、粗剪。',w:'反推、做同款、复刻这条、视频转提示词',b:['是最大的通用 skill（15 个档案），第 7、8 个都要用它的画布脚本，但 CLAUDE.md 没有写。']},
+{n:'AI 提示词公式',id:'ai-prompt-formula',p:G,s:0,k:'g',st:'listed',d:'写任何给 AI 的指令：六要素，加七大专家叠加。',
+r:['六要素：身份、场景、对象、需求、要求、格式。','专家叠 2–4 个就够，最重要的排第一。','每个 project 固定一组专家，写进 EXPERTS.md，不要换来换去。','写稿一组人，审 bug 永远换另一组人。'],
+o:'可以直接贴的提示词。',w:'口播、分镜、AI 图片或影片、复刻爆款',b:['跟第 3 个都讲「复刻爆款」和 Seedance 写法，哪个为准没有写。']},
+{n:'钩子',id:'hook',p:Y,s:1,k:'g',st:'lost',d:'写开头 3 秒，再写成 60 秒口播稿或 3 个钩子的广告测试。',
+r:['一个钩子 = 8 个按钮之一 + 一个真的细节。','一次出 10 条，至少跨 5 个按钮；开口 15 字内最好，最长 20 字。','没有细节就先问，不编数字、见证、客人的话。','广告：同一段正文配 3 个不同按钮的钩子，看 3 秒播放率。'],
+o:'10 条钩子（开口、大字、画面）加口播稿或广告测试表。',w:'钩子、前 3 秒、口播稿、广告开头',b:['任何行业都能用，却放在舒苑的资料夹里。','后面要接的 aigoal-social 不在 repo。']},
+{n:'Lead magnet',id:'lead-magnet',p:Y,s:1,k:'g',st:'lost',d:'想出一份免费资料来换客人的 WhatsApp，当场做成 PDF 和封面。',
+r:['只答客人下决定前卡住的那一个问题，5 分钟看得完。','先出 3 个不同形式的提案，等你选。','封面加 2–5 页，最后一页只叫他做一件事。','数字、价钱、法规只能问，不能编。','小红书要另出一份没有联络方式的版本。'],
+o:'PDF、封面图、落地页资料.md。',w:'免费资料、送什么换名单、电子书、清单',b:['任何行业都能用，却放在舒苑的资料夹里。','做完要交给 aigoal-landing，这个 skill 不在 repo；repo 里只有舒苑专用的第 9 个。']},
+{n:'角色卡',id:'character-sheet',p:G,s:2,k:'g',st:'lost',d:'每个人物一张三格图，锁住脸和衣服，出片时不走样。',
+r:['16:9 灰底三格：脸部特写、正面全身（头抹掉）、背面全身。','真人一定要本人的照片，不拿名人或别人的照片做。','写清楚是马来西亚华人，不写「没有戴眼镜」这种否定句。','不写 4K、8K、masterpiece。','只搭画布，先跑主角那一张。'],
+o:'角色卡.md 和 studio 画布。',w:'角色卡、定妆照、人物设定图',b:['搭画布靠第 3 个的脚本，两个要放在一起。']},
+{n:'泰式搞笑广告',id:'thai-ad',p:G,s:2,k:'g',st:'lost',d:'从一个卖点倒推，写出约 30 秒的反转搞笑广告。',
+r:['先给 3 条不同路线，至少问 4 次「为什么」才倒推到开场。','前 15 秒猜不到卖什么，全片 3–5 句台词，最后一个证明画面。','两段各 15 秒，品牌名和价钱放后制。','危险动作要加「剧情夸张，请勿模仿」。','只搭画布，不按 Run。'],
+o:'6 拍剧本、分镜.md、studio 画布、后制清单。',w:'泰国广告、搞笑广告、反转广告',b:[]},
+{n:'舒苑落地页',id:'suyen-landing',p:Y,s:1,k:'s',st:'listed',d:'免费领取页和 webinar 报名页，照你的 Canva 文案和 suyen2027 的排版。',
+r:['两种：lead-magnet 两页（填资料、领取成功）；webinar 三页（报名、VIP、成功）。','首屏只放 4 样加 1 个按钮，全页按钮同一句。','CSS 不要动，颜色只用玫红、米黄、深酒红、米白。','先出手机首屏截图，你点头才做完整页。','原价、见证、数字只用真的。'],
+o:'HTML 页面，放进 app.aigoal.ai。',w:'落地页、报名页、领取页、thank you 页',b:['webinar 只有空白模板，没有填好的范例。']},
+{n:'舒苑剧情广告',id:'suyen-drama-ad',p:Y,s:3,k:'s',st:'listed',d:'AI 戏剧开头，接老师讲痛点，再接报名 CTA。',
+r:['一集一个情绪，一定有反转，最后落在「钱留不住」，不演穷。','头 3 秒要有台词、画面、动作三样钩子。','戏里不出现大会和老师。','老师段的大字放人后面，讲到才出现；字幕一句一排。','你讲「跑《XX》」才可以跑，跑之前先讲大约几点。','不加免责小字。'],
+o:'一支 50–60 秒的直版广告。',w:'剧情广告、戏剧开头、短剧 hook',b:['写的是直版 9:16、50–60 秒；12-15 的提案已经改成 1:1、55 秒内、有上下 banner，skill 没有更新。','它叫你跑的 build_canvas.py、studio_run.py、角色卡.md、drama.tsx、dq.mjs 都不在 repo。','写剧本要用的 drama skill 也不在。','有 3 处写死了另一台电脑的路径。']},
+{n:'奇门解盘 1 对 1',id:'qimen-jiepan-1on1',p:Y,s:3,k:'s',st:'listed',d:'老师、客人、iPad 三支素材剪成上下两格访谈片，一次出 4 个版本。',
+r:['4 支：原版、AI 换人版、两支各自的马赛克版。','约 1 分 40 秒；先放高潮，再倒回开头。','iPad 画面定格，不推近、不跟着笔走。','客人声音一定压低；换上去的脸必须是不存在的人。','标题之后有 1 秒声明卡；片尾用第 13 个，不放 BGM。'],
+o:'4 支 1080×1920 成片。',w:'奇门解盘、个案解盘、客人换脸、打马赛克',b:['是最长的一份，而且把一支片的秒数和通用做法混在一起，换个案时难用。','程式要先手动搬进 remotion/src/suyenq/，现在那里是空的。','有 3 处写死了另一台电脑的路径。']},
+{n:'舒苑竖版内容片',id:'suyen-content-rose',p:Y,s:3,k:'s',st:'listed',d:'玫红模板：竖拍访问剪成 1 分钟内的内容片。',
+r:['60 秒内，删停顿后加速 1.15 倍。','3 秒钩子，之后每 5–8 秒换一个效果，全片只有 1 个 B-roll。','字不盖脸，不用圆框或瞄准框；字幕白色 76px，没有描边。','片尾不接粉红 CTA 卡，改成最后 3.2 秒人后面浮出「正能量」。','先出分镜图，你点头才渲染；成品放 iCloud。'],
+o:'高画质竖版成片，加首页海报和下 banner。',w:'内容片、竖版、reels、玫红模板',b:['片尾 CTA 前面讲停用，后面的出片指令又把 CTA 卡接回去。','全域安装的捷径指向一个已经不存在的资料夹，所以叫不出来。','铁律的编号有重复，也有跳号。']},
+{n:'舒苑片尾 CTA',id:'suyen-cta',p:Y,s:3,k:'s',st:'listed',d:'9.3 秒独立片尾：她的真声，叫人留言「正能量」。',
+r:['只用她本人的声音，不用 AI 克隆。','不要 BGM，前面的配乐要先收掉。','不提 Allianz，现场卡不能出现那个男生。','中间只放一张卡，4 段轮播。'],
+o:'一支 9.3 秒的 CTA，或接在整支片后面。',w:'片尾、CTA、留言正能量',b:['内容片已经不用整屏 CTA，现在只有第 11 个明确在用。要不要合并进去，由你决定。']},
+{n:'奇门充电每日 Reels',id:'qimen-chongdian',p:C,s:3,k:'s',st:'auto',d:'每天一集：做片、写文案、用 aigoal 排程，一条龙。文案已经写到第 16 天。',
+r:['三关：试版图、文案、排程，每关你点头才往下。','版面固定：第 1 帧是封面，之后上 banner、原片、下 banner。只换「第N天」标题。','标题和英文照片头封面抄，不自己改。','文案先打痛点，不用长破折号，不署名，标签只用 4 个。','早上 9 点发：FB、IG、Email、WhatsApp community。'],
+o:'成片、三种文案、排好的 4 个渠道。',w:'奇门充电、第N天、每日充电影片',b:[]},
+{n:'学员见证',id:'suyen-testimonial',p:C,s:3,k:'s',st:'auto',d:'横版见证片变成 60 秒内的 1:1 成片，加文案和排程。',
+r:['最长 59.5 秒，超过就从片尾剪，学员讲的话不剪。','上 banner 只有两行：「学员见证」加一句学员原话。','只用学员在影片里讲过的话。','WhatsApp 封面以学员为主角，不改五官、不换脸。','IG 发 Reel，FB 发一般影片。'],
+o:'1:1 成片、三种文案、WhatsApp 封面、排程。',w:'学员见证、testimonial、见证文案',b:['出片要用 ~/Downloads/marketing-v2 里的 banner 底图，这台电脑没有那个资料夹，现在渲染会失败。']},
+{n:'AIGOAL WhatsApp',id:'aigoal-whatsapp',p:Y,s:4,k:'g',st:'lost',d:'三种讯息：活动预热 7 条、webinar 提醒、领资料后的跟进。',
+r:['先分清楚 A 预热、B 报名后提醒、C 领取后。','一句一行，每条只叫他做一件事。','不报价钱、不硬卖、不编故事和案例。','先交 1–2 条看口气，再写完全部。','写进系统之前，每一步先讲给你听。'],
+o:'每条一个 txt、配图、发送时间表。',w:'WhatsApp template、群发、webinar 提醒',b:['跟第 17 个的预热 7 条几乎一样，同一套公式存了两份。','任何行业都能用，却放在舒苑的资料夹里。']},
+{n:'舒苑 WhatsApp',id:'suyen-whatsapp',p:Y,s:4,k:'s',st:'listed',d:'舒苑活动前 8 天的 7 条预热讯息。',
+r:['前 2 条不提活动，第 3 条才公布。','每条 150–350 字，回覆关键字不重复。','老师故事和学员案例只用真的，没有就写【待补】。','不保证结果，不拿命运吓人。','署名「林舒苑 Master Suyen」。'],
+o:'01–07.txt 加 README。',w:'预热讯息、webinar 提醒、broadcast',b:['可以缩成第 16 个的「舒苑版设定」，只留名字、署名和禁忌。']}
+];
+const stN={auto:'会自动叫',listed:'靠 CLAUDE.md',lost:'没有登记'};
+const $=i=>document.getElementById(i);
+$('map').innerHTML=stages.map((t,i)=>`<section><h3>${t}</h3>${S.map((x,j)=>x.s===i?`<a href="#s${j+1}"><b>${j+1}</b><span>${x.n}</span></a>`:'').join('')}</section>`).join('');
+const ul=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+$('list').innerHTML=S.map((x,i)=>`<details class="sk" id="s${i+1}"${i===0?' open':''}><summary><span class="num">${i+1}</span><div><strong>${x.n}</strong><p>${x.d}</p></div><span class="st ${x.st}">${stN[x.st]}</span></summary><div class="body"><div><h3>你的要求</h3>${ul(x.r)}</div><div><h3>交出来的东西</h3><p>${x.o}</p><h3>讲什么会用到</h3><p>${x.w}</p><h3>档案</h3><code>${x.p}${x.id}/SKILL.md</code>${x.b.length?`<div class="bad"><h3>现在的问题</h3>${ul(x.b)}</div>`:''}</div></div></details>`).join('');
+const F=[['all','全部'],['g','通用'],['s','舒苑专用'],['lost','没有登记'],['bad','有问题']];let f='all';
+const hit=(x,k)=>k==='all'||x.k===k||x.st===k||(k==='bad'&&x.b.length>0);
+$('fs').innerHTML=F.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${t} ${S.filter(x=>hit(x,k)).length}</button>`).join('');
+const draw=()=>{const q=$('q').value.trim().toLowerCase();let c=0;S.forEach((x,i)=>{const ok=hit(x,f)&&(!q||JSON.stringify(x).toLowerCase().includes(q));$('s'+(i+1)).hidden=!ok;c+=ok});$('count').textContent=c?`显示 ${c} 个`:'没有符合的 skill，换个字试试'};
+$('fs').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.k;for(const y of $('fs').children)y.setAttribute('aria-pressed',y===b);draw()};
+$('q').oninput=draw;
+let open=false;$('all').onclick=()=>{open=!open;document.querySelectorAll('.sk').forEach(d=>d.open=open);$('all').textContent=open?'全部收起':'全部打开'};
+const go=()=>{const m=/^#s(\d+)$/.exec(location.hash),d=m&&$('s'+m[1]);if(d){f='all';$('q').value='';for(const y of $('fs').children)y.setAttribute('aria-pressed',y.dataset.k==='all');draw();d.open=true;d.scrollIntoView()}};
+addEventListener('hashchange',go);
+$('map').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();go()}};
+$('rules').innerHTML=[
+['名字','一律「林舒苑」，头衔「奇门遁甲战略导师」。'],
+['先看图，再渲染','先给分镜检查图，你点头才渲染。'],
+['字绝不盖脸','大字放人后面，加护脸层，每次出图逐格检查。'],
+['studio 只搭画布','不按 Run，点数由你自己花。剧情广告要你点名才跑。'],
+['不编东西','数字、案例、见证、老师的故事只用真的，没有就写【待补】。'],
+['不要的风格','卡通动效、用阴影光晕代替立体厚度、压暗横版背景、jy21 旧音效。'],
+['素材分开用','横版广告用 C0001–C0048，竖版内容片用 C0049–C0060。'],
+['声音用真的','片尾 CTA 用她本人的声音，试过的 AI 克隆你都说不像。'],
+['钥匙和删档','钥匙不印出来、不进 repo。只删自己产生的档案。']
+].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+$('fmt').innerHTML=[
+['横版广告','16:9 · 1 分钟内 · 1.1 倍速',['痛点钩子，教方法，介绍老师，报名 CTA。','大约 15 秒才换一次 B-roll，讲重点时她缩进右下圆框。','兰亭黑特粗、斜 3D 立体字，讲到才出现。']],
+['竖版内容片','9:16 · 60 秒内 · 1.15 倍速',['玫红模板，每 5–8 秒换效果，只用 1 个 B-roll。','不用圆框；片尾浮出「正能量」。']],
+['1:1 上下 banner 广告','1080×1080 · 196 / 608 / 276',['中间影片完全不裁。','上 banner 三行字：题目、最痛的一句、解法。']],
+['学员见证','1080×1080 · 220 / 608 / 252 · 59.5 秒内',['上 banner 只有两行，跟上面的 1:1 广告不同。','三关确认后才排程。']],
+['奇门充电','1080×1920 · 每天一集',['第 1 帧是封面；上下 banner 夹 16:9 原片。','每天只换标题，不改设计。']],
+['剧情广告','skill 写 9:16；最新提案是 1:1、55 秒内',['戏剧、老师讲痛点、CTA 三段。','哪个尺寸为准，要你定。']],
+['奇门解盘','9:16 · 约 1 分 40 秒 · 4 个版本',['上下两格，进度条，客人声音压低。']]
+].map(([a,b,c])=>`<article><h3>${a}</h3><p>${b}</p>${ul(c)}</article>`).join('');
+$('made').innerHTML=[
+['横版广告','第 1–15 集都有脚本和剪法。'],
+['竖版内容片','内容①–⑰ 登记在 style 表里。'],
+['奇门充电文案','第 6–16 天，共 11 天。'],
+['学员见证文案','Lara、Louis、MingFang、Rachel、Selina、Wallances，共 6 位。'],
+['剧情广告','过路财神、W1–3、D07–09、Z1–3 的剪片脚本，加几份 FB 文案。'],
+['活动讯息','「犯太岁逆运之战」的 email 和 WhatsApp，「玄学群英会」的 WhatsApp。']
+].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+$('fixes').innerHTML=[
+['大部分 skill 叫不出来','Claude Code 在这个 repo 只会自动载入 .claude/skills/ 里的 skill，那里只有第 14、15 个。第 1、3、5、6、7、8、16 个连 CLAUDE.md 都没提。另外第 2、4、11、13 个在 CLAUDE.md 里有名字，但位置写错或没写。'],
+['4 个 skill 被提到，但不存在','new-project-intake（开新 project 的问卷）、drama（写剧本）、aigoal-landing（通用落地页）、aigoal-social（排程和自动私讯）。repo 和这台电脑的 skill 资料夹里都没有。'],
+['片尾 CTA 有两个答案','第 12 个说 11-14 起停用整屏 CTA；同一份的出片指令、EXPERTS.md、舒苑的 CLAUDE.md 和第 2 个还叫人接 CTA。'],
+['报名 CTA-2 不能用，但还在用','HANDOFF.md 说 C0039 是男声，不能用；同一份又叫人片子太长时换成 CTA-2，第 2–14 集总览里有 11 集写着用它。'],
+['数字人舒苑讲了两次，答案相反','HANDOFF.md 铁律说不用数字人；后面的 B-roll 步骤又说正面画面可以用。'],
+['下 banner 有几个版本','舒苑的 CLAUDE.md 说广告和内容片一律用 banner_bottom_2027.png；1:1 说明和学员见证用的是别的档。'],
+['交片画质不一致','HANDOFF.md 交压缩过的手机版；第 12 个里面一条说交手机版，另一条说只交高画质、不要再压。'],
+['剧情广告的 skill 落后了','做法已经走到 1:1 加上下 banner，skill 还是直版，而且要用的脚本不在 repo。'],
+['通用和舒苑专用混在一起','钩子、Lead magnet、AIGOAL WhatsApp 任何行业都能用，却放在舒苑的资料夹。两个 WhatsApp skill 又重复。'],
+['这台电脑缺素材','舒苑的成片、竖版片、B-roll、下 banner 和 .env 都不在这台。大素材本来就不放 GitHub，要先从 iCloud 或 Drive 拉回来才能出片。'],
+['说明文件太多份','README 有两份，内容不同，里面有几条 skill 连结是错的。CLAUDE.md 有两层，另外还有 AGENTS.md，只有它写「用 The Economist 杂志的设计」。']
+].map(([a,b])=>`<div class="fix"><h3>${a}</h3><p>${b}</p></div>`).join('');
+draw();if(location.hash)go();
+}
+</script></body></html>
