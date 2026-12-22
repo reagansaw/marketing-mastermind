@@ -11,6 +11,7 @@
 | 1:1 上下 banner 版 | `project/suyen2027conference/docs/1比1-上下banner.md` |
 | 奇门充电 每日 Reels（影片＋封面＋上下 banner → 文案 → aigoal 排程） | skill `qimen-chongdian`（`.claude/skills/qimen-chongdian/`） |
 | 学员见证 testimonial（1:1 影片 60 秒内＋Email/IG/FB/WhatsApp 文案＋aigoal 排程） | skill `suyen-testimonial`（`.claude/skills/suyen-testimonial/`） |
+| 剧情广告（戏剧开头 → 老师 → CTA、上下 banner、FB 文案） | `project/suyen2027conference/skills/suyen-drama-ad/SKILL.md` |
 | 落地页 / lead magnet / webinar 报名页 | `project/suyen2027conference/skills/suyen-landing/SKILL.md` |
 | WhatsApp 预热 / 提醒讯息 | `project/suyen2027conference/skills/suyen-whatsapp/SKILL.md` |
 | 奇门解盘 1对1 上下格访谈片（4 个版本） | skill `qimen-jiepan-1on1`（`.claude/skills/qimen-jiepan-1on1/`） |

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>{{SUBJECT}}</title>
+<!--
+  Suyen 活动 Email 模板（犯太岁逆运之战）
+  要换的槽位：{{SUBJECT}} {{PREHEADER}} {{STRIP}} {{HERO_URL}} {{HERO_ALT}}
+              {{INFO_HTML}} {{BODY_HTML}} {{CTA_TEXT}} {{CTA_URL}} {{PS_HTML}}
+  页脚、取消订阅那一块不要动。
+  颜色：玫红 #D03F58 / 深酒红 #3B0F18 / 米黄 #EFDFB3 / 米白 #FAF5E6
+-->
+<style>
+  /* Suyen 品牌字：兰亭黑（Lantinghei SC）。Mac / iPhone 有装就用它，没有就退到苹方 / Noto Sans SC */
+  body{margin:0;padding:0;background:#F3EAD3;}
+  a{color:#B83349;}
+  @media (max-width:620px){
+    .wrap{width:100% !important;}
+    .px{padding-left:22px !important;padding-right:22px !important;}
+    .strip{font-size:24px !important;}
+    .body{font-size:17px !important;}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#F3EAD3;">
+<!-- 预览文字（收件匣里主题后面那行灰字） -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F3EAD3;">{{PREHEADER}}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3EAD3;">
+<tr><td align="center" style="padding:24px 12px;">
+
+  <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#FFFFFF;border-top:6px solid #D03F58;">
+
+    <!-- 1. 顶条：品牌 -->
+    <tr><td align="center" style="background:#3B0F18;padding:26px 24px 22px;">
+      <div style="font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:30px;line-height:1.2;font-weight:900;color:#EFDFB3;letter-spacing:6px;">林舒苑</div>
+      <div style="font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:12px;line-height:1.6;color:#FFFAEB;letter-spacing:4px;padding-top:6px;">MASTER SUYEN · 奇门遁甲战略导师</div>
+    </td></tr>
+
+    <!-- 2. 倒数条：每封换字 -->
+    <tr><td align="center" style="background:#FAF5E6;padding:20px 24px;">
+      <div class="strip" style="font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:28px;line-height:1.3;font-weight:900;color:#B83349;">{{STRIP}}</div>
+    </td></tr>
+
+    <!-- 3. 主视觉：活动海报 -->
+    <tr><td style="padding:0;">
+      <img src="{{HERO_URL}}" width="600" alt="{{HERO_ALT}}" style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+    </td></tr>
+
+    <!-- 4. 活动资料卡（文字，不只放在图里） -->
+    <tr><td class="px" style="padding:24px 40px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF5E6;border:2px solid #D03F58;border-radius:14px;">
+        <tr><td align="center" style="padding:18px 16px;font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.8;color:#2A1418;">
+          {{INFO_HTML}}
+        </td></tr>
+      </table>
+    </td></tr>
+
+    <!-- 5. 内文 -->
+    <tr><td class="px body" style="padding:26px 40px 8px;font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.85;color:#2A1418;">
+      {{BODY_HTML}}
+    </td></tr>
+
+    <!-- 6. 一个大按钮 -->
+    <tr><td align="center" class="px" style="padding:18px 40px 8px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+        <td align="center" bgcolor="#D03F58" style="border-radius:999px;">
+          <a href="{{CTA_URL}}" target="_blank" style="display:block;padding:18px 24px;font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:20px;line-height:1.2;font-weight:900;color:#FFFFFF;text-decoration:none;border-radius:999px;">{{CTA_TEXT}}</a>
+        </td>
+      </tr></table>
+      <div style="font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:12px;line-height:1.6;color:#5E4A4C;padding-top:10px;word-break:break-all;">按钮打不开？复制这个链接：<a href="{{CTA_URL}}" style="color:#B83349;">{{CTA_URL}}</a></div>
+    </td></tr>
+
+    <!-- 署名 + PS -->
+    <tr><td class="px" style="padding:22px 40px 30px;font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.8;color:#2A1418;">
+      <div style="font-weight:900;">林舒苑</div>
+      <div style="color:#5E4A4C;">奇门遁甲战略导师</div>
+      {{PS_HTML}}
+    </td></tr>
+
+    <!-- 7. 页脚：不要动 -->
+    <tr><td align="center" style="background:#3B0F18;padding:24px 24px 26px;font-family:'Lantinghei SC','兰亭黑-简','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:13px;line-height:1.8;color:#FFFAEB;">
+      <div style="font-weight:900;color:#EFDFB3;font-size:15px;">还没加入我们？</div>
+      <div>大会最新资讯、奇门知识，都会在这里分享</div>
+      <div style="padding-top:8px;">
+        <a href="https://chat.whatsapp.com/Ix6Y5Mkia0x1hPGSmExlTh" style="color:#EFDFB3;">WhatsApp 社群</a> ·
+        <a href="https://www.instagram.com/2027suyenlimconference/" style="color:#EFDFB3;">Instagram</a> ·
+        <a href="https://www.facebook.com/profile.php?id=61595862565095" style="color:#EFDFB3;">Facebook</a>
+      </div>
+      <div style="padding-top:12px;font-size:11px;color:#C9B9A0;">不想再收到这类信件？<a href="{unsubscribe_link}" style="color:#C9B9A0;">取消订阅</a></div>
+    </td></tr>
+
+  </table>
+</td></tr>
+</table>
+</body>
+</html>
