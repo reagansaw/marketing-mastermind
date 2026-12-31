@@ -12,7 +12,7 @@ f.IMGS = {
  'I3': ('老板拉下铁闸', [], 'A Malaysian Chinese shop owner in his forties, seen from behind, wrinkled navy polo shirt, pulls down the metal roller shutter of his small empty shoplot at night. Bare shelves inside, cool street light. No signboard. Wide shot.'),
  'I4': ('小水慢慢冲', ['I1'], SAME + 'Now both hands are cupped together under a thin gentle stream of water from the steel tap, the salt is washing away. Close shot.'),
  'I5': ('抹干手，拿电话', ['I1'], SAME + 'Now one hand holds a small clean dark red towel, the other hand picks up a mobile phone from the counter, the phone screen faces away from the camera. Close shot.'),
- 'I6': ('2027 天亮，打开门', [], 'New Year morning: a Malaysian Chinese woman in a plain cream blouse, seen from behind, opens the front door of her terrace house, bright golden sunrise light pours in and fills the living room, green plants on the porch. Wide shot from inside.'),
+ 'I6': ('2027 天亮，拉开窗帘', [], 'New Year morning inside a Malaysian terrace house: a Malaysian Chinese woman in a plain cream blouse, seen from behind, stands at a large window with both hands on the curtains, which are half open. Outside the window: a bright golden sunrise above green trees and terrace house roofs. Golden light falls onto her and the floor. All lamps are off. Medium wide shot from inside the room.'),
 }
 f.CLIPS = {
  'B1': ('盐落在手心', 'I1', None, 5, 'The spoon tips and coarse salt falls into the open palm in fine detail, then the spoon moves away. Slow push-in.'),
@@ -20,7 +20,7 @@ f.CLIPS = {
  'B3': ('拉下铁闸', 'I3', None, 5, 'He pulls the shutter down until it closes, then rests one palm on it and lowers his head. Locked camera.'),
  'B4': ('小水慢慢冲', 'I4', None, 9, 'A thin stream of water runs over the hands, they turn and rub slowly, the salt dissolves and the water runs clear. Very slow push-in.'),
  'B5': ('抹干手，拿电话', 'I5', None, 5, 'She finishes wiping, puts the towel down and lifts the phone with both hands, thumbs start typing. The screen is never visible. Locked camera.'),
- 'B6': ('天亮，打开门', 'I6', None, 6, 'The door opens wide, golden morning light grows and fills the room, she takes one calm breath. Slow push forward.'),
+ 'B6': ('天亮，拉开窗帘', 'I6', None, 6, 'She pulls both curtains fully open, bright golden morning light floods the room, she takes one calm breath. Slow push forward.'),
 }
 if __name__ == '__main__':
     print({p: len(re.findall(r'[\u4e00-\u9fff]', s)) for p, s in f.SAY.items()}, 'B-roll 秒', sum(c[3] for c in f.CLIPS.values()))
