@@ -5,16 +5,17 @@ from studio_api import call
 HERE = os.path.dirname(os.path.abspath(__file__))
 IDS = os.path.join(HERE, 'yijing_dad_workflow.json')
 
-DAD = 'a Malaysian Chinese father, 45, short black hair with a little grey at the sides, tired kind eyes, light stubble, a wrinkled navy polo shirt and dark trousers'
-GIRL = 'a Malaysian Chinese girl, 7, shoulder-length black hair with a small yellow hair clip, a plain light yellow T-shirt and blue shorts'
-MUM = 'a Malaysian Chinese mother, 42, black hair tied low, a plain soft green blouse'
+CN = 'of southern Chinese (Hokkien / Cantonese) descent, clearly ethnic Chinese East Asian facial features, light warm skin tone'
+DAD = f'a Malaysian Chinese small shop owner, a father, 45, {CN}, short straight black hair with a little grey at the sides, slightly tired kind eyes, light stubble, a wrinkled navy polo shirt and dark trousers, a faint gentle smile'
+GIRL = f'a Malaysian Chinese girl, 7, {CN}, round face, straight shoulder-length black hair with a small yellow hair clip, a plain light yellow T-shirt and blue shorts, a bright warm closed-mouth smile, happy to see her father come home'
+MUM = f'a Malaysian Chinese mother, 42, {CN}, soft oval face, straight black hair tied low, a plain pale sage green blouse, a gentle warm closed-mouth smile with soft caring eyes, as if welcoming her family home'
 REAL = ('Real skin with pores and small uneven details, no beauty filter, not a studio photo. ')
 STYLE = ('Cinematic realistic film still, Malaysian home setting, natural mixed light, shallow depth of field, soft film grain. Vertical 9:16. '
          'Keep the upper quarter calm for a title. All mouths closed, nobody is speaking. No text, no letters, no numbers, no readable signs, no logos, no watermark.')
 CARDS = {
  'K1': ('爸爸', DAD), 'K2': ('女儿', GIRL), 'K3': ('妈妈', MUM),
 }
-CARD_STYLE = ('Character reference photo: one person only, standing, full body, facing the camera, neutral expression, mouth closed, plain light grey background, soft daylight. '
+CARD_STYLE = ('Character reference photo: one person only, standing, full body, facing the camera, relaxed, mouth closed, plain light grey background, soft even daylight, no hard shadows. '
               + REAL + 'Vertical 9:16. No text, no watermark. ')
 NAME = {'K1': 'the father', 'K2': 'the little girl', 'K3': 'the mother'}
 # 编号: (秒, 口播, 标题, 用到的角色, 首帧, 片长, 动作)
