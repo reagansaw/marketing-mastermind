@@ -1,4 +1,4 @@
-"""跨年《他不敢进家门》画面画布：3 张角色卡 → 11 张首帧图 → 11 段影片（老师旁白，演员不开口）。只搭画布，不 Run。
+"""跨年《他不敢进家门》画面画布：3 张角色卡 → 12 张首帧图 → 12 段影片（老师旁白，演员不开口）。只搭画布，不 Run。
 建过的原地更新，ID 记在 yijing_dad_workflow.json。大字、字幕后制叠，画面里不要字。"""
 import json, os
 from studio_api import call
@@ -46,15 +46,18 @@ SHOTS = {
  'D9': ('38–42', '没达成，不代表你输了', '女儿把饭推给他', ['K1', 'K2'],
         'At the dining table the little girl sits next to her father and pushes a bowl of rice in front of him with both hands. He looks at her, eyes wet, a small smile. Close two-shot, warm lamp light.',
         6, 'The bowl slides the last few centimetres and stops in front of him. He looks at the girl, smiles a little and gently puts his hand on her head. Locked camera.'),
- 'D10': ('42–46', '转给那个，觉得自己什么都做不好的人', '一家人看烟花', ['K1', 'K2', 'K3'],
+ 'D10': ('41–49', '否，是塞住。泰，是通了。塞到了尽头，路就会通', '路通了，去海边', ['K1', 'K2'],
+        'Dawn, from the back seat of a car, right-hand drive: the father drives and the little girl sits in the front passenger seat with her seat belt on. Through the windscreen a clear empty coastal road opens toward the sea and a golden sunrise. A child\'s crayon drawing of a family at the beach is tucked at the edge of the dashboard. The drawing has no words.',
+        9, 'The car drives steadily out of a shaded stretch between trees into open golden light, and the sea appears ahead. The girl points at the sea with a happy smile, mouth closed. The camera stays steady in the back seat.'),
+ 'D11': ('49–53', '转给那个，觉得自己什么都做不好的人', '一家人看烟花', ['K1', 'K2', 'K3'],
         'Seen from behind: the father in the middle, the mother on his left, the little girl on his right, standing close together on the porch of their terrace house, watching golden fireworks over the neighbourhood roofs. Wide calm shot, big night sky above.',
         6, 'Fireworks open slowly in the sky, the girl leans against her father and he puts an arm around both of them. Camera pulls back very slowly.'),
- 'D11': ('46–52', '留言「否极泰来」· 2027', '重新拉开铁闸', ['K1'],
+ 'D12': ('53–58', '留言「否极泰来」· 2027', '重新拉开铁闸', ['K1'],
         'Early morning at golden sunrise: the father, seen from behind in a clean white polo shirt, pushes up the metal roller shutter of a small Malaysian shophouse. Bright golden sunlight falls into the shop. Wide shot, open sky above the shop.',
         8, 'He pushes the shutter all the way up, golden light fills the shop, he stands straight and takes one deep breath. Slow push-in, then hold still.'),
 }
 MOVE = ' Natural human movement and speed, one continuous shot, no cuts. All mouths stay closed, nobody speaks. Only quiet natural room and street sounds, no music, no voice.'
-NOTE = '\n'.join(['怎么用（照顺序）', '① 先跑第1步 3 张角色卡，看脸喜不喜欢', '② 喜欢，才跑第2步 11 张图', '③ 图全部看过，再跑第3步影片（一次最多 3 段）',
+NOTE = '\n'.join(['怎么用（照顺序）', '① 先跑第1步 3 张角色卡，看脸喜不喜欢', '② 喜欢，才跑第2步 12 张图', '③ 图全部看过，再跑第3步影片（一次最多 3 段）',
                   '画面没有字，演员不开口；老师的声音、大字、字幕剪接时叠上去'])
 
 nodes, edges = [], []
@@ -74,7 +77,7 @@ for k, (c, (name, who)) in enumerate(CARDS.items()):
 for k, (c, (sec, line, title, who, still, dur, move)) in enumerate(SHOTS.items()):
     y = k * 520
     keep = ' '.join(f'Reference image {n + 1} is {NAME[r]}: keep exactly the same face, age and hair.' for n, r in enumerate(who))
-    cloth = '' if c == 'D11' else 'Keep their clothes from the reference images. '
+    cloth = '' if c == 'D12' else 'Keep their clothes from the reference images. '
     image(c, 900, y, f'第2步 · {c} · {title}', f'{keep} {cloth}Change only the pose and the scene. {still} {REAL}{STYLE}', who, f'🟢 {sec} 秒 · {line}')
     node(f'{c}_vt', 'textInput', 1700, y, f'{c} 动作提示', {'text': move + MOVE}, h=200)
     node(f'{c}_v', 'aiVideo', 2040, y, f'第3步 · {c} 影片 · {title}',
