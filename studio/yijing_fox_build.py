@@ -1,4 +1,4 @@
-"""跨年《易经最后一卦》小狐狸画面画布：1 张定样 → 10 张同一只狐狸 → 3 段会动的。只搭画布，不 Run。
+"""跨年《易经最后一卦》小狐狸画面画布：1 张定样 → 10 张同一只狐狸 → 11 段影片。只搭画布，不 Run。
 建过的原地更新，ID 记在 yijing_fox_workflow.json。大字、字幕后制叠，图里不要字。"""
 import json, os
 from studio_api import call
@@ -37,16 +37,26 @@ SHOTS = {
  'S11': ('49–56', '留言「否极泰来」· 2027 更好的一年', '一起看日出',
         'The two foxes sit side by side on the shore, seen from behind, watching a large golden sun rise over the river and the misty mountains. Their fur is dry and glowing at the edges. Wide calm shot, the foxes in the lower third, a big open golden sky above.'),
 }
+SOUND = ' Real animal movement, natural speed, one continuous shot, no cuts. Only natural water and wind sounds, no music, no speech.'
+# 编号: (秒数，比口播多约 1 秒给剪接, 动作)
 VIDEOS = {
- 'S1': 'The fox keeps swimming slowly toward the camera, its legs paddling under the water, small ripples moving out from its chest, eyes fixed on the camera. It blinks once. The camera floats gently at water level. Only natural water sounds, no music, no speech.',
- 'S3': 'The fox wades slowly forward toward the shore, its soaked tail dragging through the water and dripping. It pauses and looks back at its own tail. Steady camera at water level. Only natural water sounds, no music, no speech.',
- 'S7': 'The fox lifts its head slowly, the golden light spreads across its face, its wet fur moves slightly in the breeze, it takes one breath. Very slow push-in. Only soft wind and water sounds, no music, no speech.',
+ 'S1': (5, 'The fox keeps swimming slowly toward the camera, small ripples moving out from its chest, eyes fixed on the camera. It blinks once. The camera floats gently at water level.'),
+ 'S2': (5, 'The tiny fox swims slowly forward, its V-shaped wake stretching behind it, mist drifting across the water. The high camera rises very slowly.'),
+ 'S3': (6, 'The fox wades slowly forward toward the shore, its soaked tail dragging through the water and dripping. It pauses and glances back at its tail. Steady camera at water level.'),
+ 'S4': (4, 'The fox stretches its neck toward the rock but does not reach it, the gap of water stays between them. Small waves push against its chest. Locked camera.'),
+ 'S5': (6, 'The fox sits still, only its ears and wet tail tip move a little. Small golden fireworks open and fade in the distance and their light flickers on the water. Very slow push-in.'),
+ 'S6': (6, 'The fox looks down at its reflection, water drips from its chin and breaks the reflection into ripples. It breathes slowly and its ears drop a little. Locked camera.'),
+ 'S7': (7, 'The fox lifts its head slowly, golden light spreads across its face, its wet fur moves slightly in the breeze, it takes one breath. Very slow push-in.'),
+ 'S8': (4, 'The fox takes two calm steps forward into the river and begins to swim. The camera follows sideways at the same speed.'),
+ 'S9': (7, 'The fox swims steadily toward the shore while mist opens slowly around the winding path and the hills, sunlight growing brighter. The camera rises gently to reveal the path.'),
+ 'S10': (9, 'The wet fox walks slowly out of the shallow water toward the second fox. The second fox takes one step forward and they gently touch noses. Then both stay still. Slow push-in.'),
+ 'S11': (9, 'The two foxes sit side by side, the sun rises slowly, one fox leans its head lightly against the other. Golden light spreads over the river. The camera pulls back very slowly.'),
 }
 NOTE = '\n'.join(['怎么用（照顺序）',
  '① 先跑「第1步 · S1 定样」，看狐狸喜不喜欢',
  '② 喜欢，才跑第2步 S2–S11（全部照 S1 那只狐狸）',
- '③ 图全部看过，再跑第3步 3 段会动的',
- '图里没有字，大字和字幕后制叠上去'])
+ '③ 图全部看过，再跑第3步 11 段影片（一次最多 3 段）',
+ '画面没有字；老师的声音、大字、字幕剪接时叠上去'])
 
 nodes, edges = [], []
 def node(i, t, x, y, label, config, desc='', w=300, h=300):
@@ -65,11 +75,11 @@ for k, (code, (sec, line, title, p)) in enumerate(SHOTS.items()):
          f'🟢 {sec} 秒 · {line}' + ('' if first else ' · 等 S1 好了再按'))
     edge(f'{code}_t', None, code, 'prompt')
     if not first: edge('S1', 'result', code, 'image-0')
-for k, (code, p) in enumerate(VIDEOS.items()):
-    x = 900 + k * 720
-    node(f'{code}_vt', 'textInput', x, 1150, f'{code} 动作提示', {'text': p}, w=300, h=200)
-    node(f'{code}_v', 'aiVideo', x + 340, 1150, f'第3步 · {code} 会动 · {SHOTS[code][2]}',
-         {'model': 'magi-2', 'generationType': 'image-to-video', 'aspectRatio': '9:16', 'resolution': '1080p', 'duration': '5', 'generateAudio': True,
+for k, (code, (dur, p)) in enumerate(VIDEOS.items()):
+    x, y = 900 + (k % 5) * 720, 1150 + (k // 5) * 520
+    node(f'{code}_vt', 'textInput', x, y, f'{code} 动作提示', {'text': p + SOUND}, w=300, h=200)
+    node(f'{code}_v', 'aiVideo', x + 340, y, f'第3步 · {code} 影片 · {SHOTS[code][2]}',
+         {'model': 'magi-2', 'generationType': 'image-to-video', 'aspectRatio': '9:16', 'resolution': '1080p', 'duration': str(dur), 'generateAudio': True,
           'refImageCount': 0, 'referenceVideoCount': 0, 'referenceAudioCount': 0, 'multiShot': False, 'status': 'idle'}, f'🟢 等 {code} 的图好了再按')
     edge(f'{code}_vt', None, f'{code}_v', 'prompt')
     edge(code, 'result', f'{code}_v', 'first-frame')
