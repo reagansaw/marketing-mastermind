@@ -40,6 +40,7 @@ def png(t,p,bubble=False):
     im.save(p)
 def run(c): subprocess.run(['ffmpeg','-v','error','-y','-threads','4']+c,check=True)
 def zoom(a,b,n): return f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=w='2*trunc(1080*({a}+({b}-{a})*n/{n})/2)':h='2*trunc(1920*({a}+({b}-{a})*n/{n})/2)':eval=frame:flags=bicubic,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.25"
+def pan(a,b,n): return f"scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,zoompan=z='{a}+({b}-{a})*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*0.25':d=1:s=1080x1920:fps=25"
 if sys.argv[1]=='still':
     ps=[]
     T=[1,2.8,5,7,10.8,13.2,15.4,18.4,23.4,25,28,31.8,35,40.2,42,48]
@@ -54,8 +55,8 @@ else:
     from concurrent.futures import ThreadPoolExecutor
     def seg(k):
         a,b,f,at,sp,z0,z1=SH[k]; n=round(b*25)-round(a*25)
-        run(['-ss',f'{at}','-i',f,'-an','-vf',f'setpts=(PTS-STARTPTS)/{sp},fps=25,{zoom(z0,z1,n)},setsar=1,tpad=stop_mode=clone:stop=10','-frames:v',str(n),'-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p',f'seg{k:02d}.mp4'])
-    with ThreadPoolExecutor(2) as ex: list(ex.map(seg,range(len(SH))))
+        run(['-ss',f'{at}','-i',f,'-an','-vf',f'setpts=(PTS-STARTPTS)/{sp},fps=25,{pan(z0,z1,n)},setsar=1,tpad=stop_mode=clone:stop=10','-frames:v',str(n),'-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p',f'seg{k:02d}.mp4'])
+    with ThreadPoolExecutor(3) as ex: list(ex.map(seg,range(len(SH))))
     open('l.txt','w').write(''.join(f"file 'seg{k:02d}.mp4'\n" for k in range(len(SH)))); run(['-f','concat','-i','l.txt','-c','copy','base.mp4'])
     # 字幕轨：逐段 PNG 用 concat 拼成一条透明轨
     ev=[];cur=0.0
