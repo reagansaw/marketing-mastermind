@@ -39,15 +39,15 @@ def build(urls):
         nodes.append({'id': i, 'type': ty, 'position': {'x': x, 'y': y}, 'width': w, 'height': h, 'data': {'label': label, 'description': desc, 'config': {**config, 'label': label}}})
     def edge(s, sh, d, dh): edges.append({'id': f'{s}-{d}-{dh}', 'type': 'deletable', 'source': s, 'target': d, 'sourceHandle': sh, 'targetHandle': dh})
     def up(i, x, y, label): node(i, 'fileUpload', x, y, label, {'fileType': 'image', 'fileUrl': urls[i], 'resultUrl': urls[i], 'fileName': i + '.jpg'}, h=300)
-    node('note', 'stickyNote', 0, -300, '怎么用', {'text': '① 口播 P1、P2 各按 Generate voice\n② 先按 P1 的数字人（短），看眼神有没有看旁边，满意才按 P2\n③ 右边 6 张图、5 段 B-roll 可以叫 Claude 代跑\n老师整支都讲，剪接时才把 B-roll 盖上去'}, w=620, h=220)
+    node('note', 'stickyNote', 0, -300, '怎么用', {'text': '① 口播 P1、P2 各按 Generate voice\n② 先按 P1 的数字人（短），看眼神有没有看旁边，满意才按 P2\n③ 右边的图和 B-roll 可以叫 Claude 代跑\n老师整支都讲，剪接时才把 B-roll 盖上去'}, w=620, h=220)
     nodes.append({**clone, 'position': {'x': 0, 'y': 0}}); up('photo', 0, 300, 'Master 照片（9:16）')
-    for k, (p, name) in enumerate((('P1', '钩子（先试这段）'), ('P2', '画卦 → 倒过来 → CTA'))):
+    for k, (p, name) in enumerate((('P1', '钩子（先试这段）'), ('P2', '做法 → 否极泰来 → CTA'))):
         y = k * 380
         node(f't{p}', 'textInput', 420, y, f'文案 · {p} {name}', {'text': SAY[p]}, h=200)
         node(p, 'aiVoice', 800, y, f'口播 · {p} {name}', {**voice, 'elevenStyle': VSTYLE, 'status': 'idle', 'resultUrl': None, 'audioDuration': None}, '🟢 按 Generate voice')
         node(f'H{p}', 'aiAvatar', 1180, y, f'HeyGen Master · {p} {name}', {'model': 'heygen', 'resolution': '1080p', 'prompt': MOTION, 'negativePrompt': '', 'status': 'idle', 'taskId': None, 'resultUrl': None}, '🟢 声音满意才按')
         edge(f't{p}', None, p, 'text'); edge('cl', 'result', p, 'voice-id'); edge('photo', 'output', f'H{p}', 'image'); edge(p, 'result', f'H{p}', 'audio')
-    up('pi', 1700, 0, '否卦 · 线条参考'); up('tai', 1700, 380, '泰卦 · 线条参考')
+    if 'pi' in urls: up('pi', 1700, 0, '否卦 · 线条参考'); up('tai', 1700, 380, '泰卦 · 线条参考')
     for k, (i, (name, refs, pr)) in enumerate(IMGS.items()):
         y = k * 480
         node(f'{i}_t', 'textInput', 2080, y, f'{i} 图提示', {'text': pr + ' ' + LOOK}, h=200)
@@ -62,19 +62,22 @@ def build(urls):
         if z: edge(z, 'result', b, 'last-frame')
     return nodes, edges
 
-if __name__ == '__main__':
-    st = json.load(open(IDS)) if os.path.exists(IDS) else {}
-    if len(sys.argv) > 1: st['urls'] = {k: upload(os.path.join(sys.argv[1], k + '.jpg')) for k in ('pi', 'tai')}
-    st['urls']['photo'] = json.load(open(PHOTO_URL))['url']
+def save(ids, name, urls, dry):
+    st = json.load(open(ids)) if os.path.exists(ids) else {}
+    st['urls'] = {**st.get('urls', {}), **urls, 'photo': json.load(open(PHOTO_URL))['url']}
     nodes, edges = build(st['urls']); wid = st.get('workflow_id')
     if wid:
         old = {n['id']: n['data']['config'] for n in call('get_workflow', workflow_id=wid)['nodes']}
         for n in nodes:
             o = old.get(n['id'], {})
             if n['type'] in ('aiVoice', 'aiAvatar', 'aiImage', 'aiVideo') and o.get('resultUrl'): n['data']['config'].update({k: o[k] for k in KEEP if k in o})
-    r = call('save_workflow', **({'workflow_id': wid} if wid else {}), name='Suyen · 跨年 把这张纸倒过来（否→泰）· Master＋B-roll', nodes=nodes, edges=edges)
+    r = call('save_workflow', **({'workflow_id': wid} if wid else {}), name=name, nodes=nodes, edges=edges)
     if 'workflow_id' not in r: raise SystemExit(json.dumps(r, ensure_ascii=False)[:2500])
-    st['workflow_id'] = r['workflow_id']; json.dump(st, open(IDS, 'w'))
-    print(r['edit_url']); v = call('validate_workflow', workflow_id=st['workflow_id']); v.pop('summary', None); print(json.dumps(v, ensure_ascii=False)[:1200])
-    d = call('run_nodes', workflow_id=st['workflow_id'], node_ids=['I1', 'I3', 'I4', 'I5', 'I6'], dry_run=True)
+    st['workflow_id'] = r['workflow_id']; json.dump(st, open(ids, 'w'))
+    print(r['edit_url']); v = call('validate_workflow', workflow_id=st['workflow_id']); v.pop('summary', None); print(json.dumps(v, ensure_ascii=False)[:900])
+    d = call('run_nodes', workflow_id=st['workflow_id'], node_ids=dry, dry_run=True)
     print('ready', [x['title'] for x in d.get('ready', [])], 'blocked', d.get('blocked'))
+
+if __name__ == '__main__':
+    urls = {k: upload(os.path.join(sys.argv[1], k + '.jpg')) for k in ('pi', 'tai')} if len(sys.argv) > 1 else {}
+    save(IDS, 'Suyen · 跨年 把这张纸倒过来（否→泰）· Master＋B-roll', urls, ['I1', 'I3', 'I4', 'I5', 'I6'])
